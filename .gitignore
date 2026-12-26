@@ -1,0 +1,19 @@
+# Build output
+dist/
+.astro/
+node_modules/
+test-results/
+playwright-report/
+.lighthouse/
+
+# Source material supplied by the site owner (never published)
+Discord Final data/
+discord-apk-update-1/
+discord-apk-update-2/
+discord-apk-final-update/
+*.zip
+claude-code-prompt.md
+
+.DS_Store
+.env*
+.wrangler/

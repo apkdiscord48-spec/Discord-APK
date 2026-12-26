@@ -1,0 +1,26 @@
+{
+  "name": "discord-apk-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}
