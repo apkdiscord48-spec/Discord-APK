@@ -1,0 +1,6 @@
+---
+/** One line icon. The HTML is inserted as is, so it takes no request. */
+interface Props { path: string; class?: string }
+const { path, class: name } = Astro.props;
+---
+<svg class={name} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={path} />

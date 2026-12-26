@@ -1,0 +1,26 @@
+---
+/** Paragraphs, lists, tables and images of the article. */
+import { inline, type Block } from '../lib/article';
+import { imageInfo } from '../lib/images';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+{blocks.map((b) => {
+  if (b.type === 'p') return <p set:html={inline(b.text)} />;
+  if (b.type === 'ol') return <ol class="steps">{b.items.map((i) => <li><span set:html={inline(i)} /></li>)}</ol>;
+  if (b.type === 'ul') return <ul class="points">{b.items.map((i) => <li set:html={inline(i)} />)}</ul>;
+  if (b.type === 'table') return (
+    <div class="table-wrap" tabindex="0" role="group" aria-label={b.head.join(', ')}>
+      <table>
+        <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+  const info = imageInfo(b.src);
+  return (
+    <div class:list={['shot', `shot-${info.kind}`]} style={`--show:${info.show}px`}>
+      <img src={b.src} alt={b.alt} width={info.w} height={info.h} loading="lazy" decoding="async" />
+    </div>
+  );
+})}

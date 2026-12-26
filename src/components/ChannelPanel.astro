@@ -1,0 +1,19 @@
+---
+import ContentsList from './ContentsList.astro';
+import UserBar from './UserBar.astro';
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+import type { Section } from '../lib/article';
+interface Props { lang: Lang; sections: Section[] }
+const { lang, sections } = Astro.props;
+const t = UI[lang];
+---
+<div class="panel">
+  {sections.length > 0 && (
+    <nav class="panel-nav" aria-label={t.contents}>
+      <p class="panel-title">{t.contents}</p>
+      <ContentsList sections={sections} />
+    </nav>
+  )}
+  <UserBar lang={lang} />
+</div>

@@ -1,0 +1,45 @@
+---
+/**
+ * Phone navigation bar plus its two bottom sheets.
+ * Without JavaScript the links open the sheets through the CSS :target rule.
+ */
+import Icon from './Icon.astro';
+import ContentsList from './ContentsList.astro';
+import UserBar from './UserBar.astro';
+import { UI } from '../i18n/ui';
+import { EXTERNAL, PAGES, type Lang, type PageKey } from '../lib/pages';
+import type { Section } from '../lib/article';
+interface Props { lang: Lang; pageKey?: PageKey; sections: Section[] }
+const { lang, pageKey, sections } = Astro.props;
+const t = UI[lang];
+// Home starts the file itself, Canary opens the official download page, the others go to the home page.
+const target = PAGES.find((p) => p.key === pageKey)?.button;
+const link = pageKey === 'home' ? { href: target, rel: 'nofollow', 'data-started': t.downloadStarted }
+  : pageKey === 'canary' ? { href: target, ...EXTERNAL }
+  : { href: PAGES[0]![lang] };
+---
+<nav class="bottombar" aria-label={t.mainMenu}>
+  <a href="#sheet-pages" data-sheet="sheet-pages"><Icon name="pages" size={22} /><span>{t.pages}</span></a>
+  {sections.length > 0 && <a href="#sheet-contents" data-sheet="sheet-contents"><Icon name="contents" size={22} /><span>{t.contents}</span></a>}
+  <button type="button" class="needs-js" data-open-game><Icon name="game" size={22} /><span>{t.game}</span></button>
+  <a class="is-download" {...link}><Icon name="home" size={22} /><span class="dl-label" aria-live={pageKey === 'home' ? 'polite' : undefined}>{t.download}</span></a>
+</nav>
+
+<dialog class="sheet" id="sheet-pages" aria-label={t.pages}>
+  <div class="sheet-body">
+    <div class="sheet-head"><p>{t.pages}</p><a class="round-btn" href="#main" data-close><Icon name="close" size={20} /><span class="sr">{t.close}</span></a></div>
+    <ul class="sheet-pages">
+      {PAGES.map((p) => <li><a href={p[lang]} aria-current={p.key === pageKey ? 'page' : undefined}><Icon name={p.key} /><span>{p.label[lang]}</span></a></li>)}
+    </ul>
+    <UserBar lang={lang} />
+  </div>
+</dialog>
+{sections.length > 0 && (
+  <dialog class="sheet" id="sheet-contents" aria-label={t.contents}>
+    <div class="sheet-body">
+      <div class="sheet-head"><p>{t.contents}</p><a class="round-btn" href="#main" data-close><Icon name="close" size={20} /><span class="sr">{t.close}</span></a></div>
+      <ContentsList sections={sections} />
+      <UserBar lang={lang} />
+    </div>
+  </dialog>
+)}

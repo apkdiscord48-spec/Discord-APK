@@ -1,0 +1,13 @@
+---
+/** TR / EN switch: a plain link to the same page in the other language. */
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const other = lang === 'tr' ? 'en' : 'tr';
+---
+<a class="lang" href={alt} hreflang={other} data-lang-switch>
+  <span class:list={['lang-opt', lang === 'tr' && 'is-on']} aria-hidden="true">TR</span>
+  <span class:list={['lang-opt', lang === 'en' && 'is-on']} aria-hidden="true">EN</span>
+  <span class="sr">{UI[lang].langSwitch}</span>
+</a>

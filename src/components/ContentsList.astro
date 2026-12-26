@@ -1,0 +1,11 @@
+---
+/** Table of contents as a channel list. Used in the side panel and in the phone sheet. */
+import type { Section } from '../lib/article';
+interface Props { sections: Section[] }
+const { sections } = Astro.props;
+---
+<ul class="channels">
+  {sections.map((s, i) => (
+    <li><a href={`#${s.id}`} data-toc={i}><span class="channel-hash" aria-hidden="true"></span><span>{s.title}</span></a></li>
+  ))}
+</ul>

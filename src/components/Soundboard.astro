@@ -1,0 +1,17 @@
+---
+/** Six pads. The sounds are made in src/scripts/soundboard.ts, which loads when this is near. */
+import Icon from './Icon.astro';
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+const t = UI[Astro.props.lang];
+---
+<div class="widget soundboard needs-js" role="group" aria-label={t.soundboard} data-soundboard data-widget data-nosnippet>
+  <div class="widget-head">
+    <div><p class="widget-title">{t.soundboard}</p><p class="widget-hint">{t.soundHint}</p></div>
+    <button class="btn-quiet" type="button" data-mute><Icon name="sound" size={18} /><span>{t.mute}</span></button>
+  </div>
+  <div class="pads">
+    {t.pads.map((p, i) => <button class="pad" type="button" data-pad={i} style={`--n:${i}`}><span>{p}</span></button>)}
+  </div>
+</div>

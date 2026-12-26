@@ -1,0 +1,10 @@
+---
+/** Emoji row under a section. Shows only the visitor's own choice, never counts. */
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+---
+<div class="reactions needs-js" role="group" aria-label={UI[lang].reactions} data-reactions={id} data-widget>
+  {['👍', '🔥', '😂', '🎮'].map((e) => <button type="button" aria-pressed="false">{e}</button>)}
+</div>

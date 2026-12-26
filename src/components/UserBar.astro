@@ -1,0 +1,15 @@
+---
+/** The visitor's level. Numbers are filled in from this browser's own storage. */
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+const t = UI[Astro.props.lang];
+---
+<div class="userbar needs-js" data-userbar>
+  <span class="userbar-badge" aria-hidden="true" data-level-number>1</span>
+  <div class="userbar-text">
+    <p class="userbar-name" data-level-name>{t.levels[0]}</p>
+    <p class="userbar-meta"><span data-level-label>{t.level} 1</span><span data-xp>0 XP</span></p>
+    <span class="userbar-track" aria-hidden="true"><span data-xp-fill></span></span>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+---
+/** The main button of a page. Label and target come from the .md file and src/lib/pages.ts. */
+import Icon from './Icon.astro';
+import { EXTERNAL } from '../lib/pages';
+interface Props { label: string; href: string }
+const { label, href } = Astro.props;
+---
+<a class="btn" href={href} {...EXTERNAL} data-main-button><span>{label}</span><Icon name="external" size={20} /></a>

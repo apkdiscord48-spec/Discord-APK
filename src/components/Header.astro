@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { UI } from '../i18n/ui';
+import { PAGES, type Lang, type PageKey } from '../lib/pages';
+import { SITE_NAME } from '../config';
+interface Props { lang: Lang; pageKey?: PageKey; alt: string }
+const { lang, pageKey, alt } = Astro.props;
+const t = UI[lang];
+---
+<header class="header">
+  <a class="logo" href={PAGES[0]![lang]}><Logo /><span class="logo-name" aria-hidden="true">{SITE_NAME}</span></a>
+  <nav class="topnav" aria-label={t.mainMenu}>
+    <ul>
+      {PAGES.map((p) => (
+        <li><a href={p[lang]} aria-current={p.key === pageKey ? 'page' : undefined}>{p.label[lang]}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <button class="search needs-js" type="button" data-open-switcher aria-haspopup="dialog">
+    <Icon name="search" size={20} /><span class="sr">{t.switcherField}</span><kbd aria-hidden="true">Ctrl K</kbd>
+  </button>
+  <LangSwitch lang={lang} alt={alt} />
+</header>

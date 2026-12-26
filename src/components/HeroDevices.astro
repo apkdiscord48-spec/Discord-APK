@@ -1,0 +1,15 @@
+---
+/** Home pages: links under the download button that jump to the sections for other devices. */
+import LineIcon from './LineIcon.astro';
+import { DEVICE_ICONS, DEVICE_WORDS } from '../lib/downloads';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang; /** Section ids. */ computer: string; iphone: string }
+const { lang, computer, iphone } = Astro.props;
+const devices = [
+  { name: 'Windows', icon: DEVICE_ICONS.windows, colour: '#5cc8ff', to: computer },
+  { name: 'Mac', icon: DEVICE_ICONS.mac, colour: '#d8b4fe', to: computer },
+  { name: 'Linux', icon: DEVICE_ICONS.linux, colour: '#4ade80', to: computer },
+  { name: 'iPhone', icon: DEVICE_ICONS.iphone, colour: '#f9a8d4', to: iphone },
+];
+---
+<ul class="hero-devices" aria-label={DEVICE_WORDS[lang].others}>{devices.map((d) => <li style={`--ic:${d.colour}`}><a href={`#${d.to}`}><LineIcon path={d.icon} />{d.name}</a></li>)}</ul>

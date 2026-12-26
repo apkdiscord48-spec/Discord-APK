@@ -1,0 +1,26 @@
+---
+/** Left icon rail on wide screens: one icon per page, then the game. */
+import Icon from './Icon.astro';
+import { UI } from '../i18n/ui';
+import { PAGES, type Lang, type PageKey } from '../lib/pages';
+interface Props { lang: Lang; pageKey?: PageKey }
+const { lang, pageKey } = Astro.props;
+const t = UI[lang];
+---
+<nav class="rail" aria-label={t.pages}>
+  <ul>
+    {PAGES.map((p) => (
+      <li>
+        <a class="rail-item" href={p[lang]} aria-current={p.key === pageKey ? 'page' : undefined}>
+          <Icon name={p.key} />
+          <span class="rail-tip">{p.label[lang]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <span class="rail-divider needs-js"></span>
+  <button class="rail-item rail-game needs-js" type="button" data-open-game>
+    <Icon name="game" />
+    <span class="rail-tip">{t.gameName}</span>
+  </button>
+</nav>

@@ -1,0 +1,8 @@
+---
+/** Mail link with its label. Use it only when CONTACT_EMAIL is filled. */
+import { CONTACT_EMAIL } from '../config';
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+---
+<a class="contact" href={`mailto:${CONTACT_EMAIL}`}>{UI[Astro.props.lang].contact}: {CONTACT_EMAIL}</a>

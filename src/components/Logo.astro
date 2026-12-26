@@ -1,0 +1,7 @@
+---
+/** The site owner's logo, never recoloured or redrawn. This one file is the logo in the header, hero title and footer. */
+import { SITE_NAME } from '../config';
+interface Props { alt?: string; size?: number }
+const { alt = SITE_NAME, size = 36 } = Astro.props;
+---
+<img src="/logo-192.webp" alt={alt} width={size} height={size} />

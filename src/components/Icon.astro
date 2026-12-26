@@ -1,0 +1,20 @@
+---
+/** Simple line icons drawn for this site. Always decorative: put a text label next to them. */
+interface Props { name: keyof typeof paths; size?: number }
+const paths = {
+  home: '<path d="M12 3v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.500 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/>',
+  login: '<circle cx="8" cy="15" r="4.500"/><path d="m11.300 11.700 8.200-8.200"/><path d="m16 7 3 3"/><path d="m13.500 9.500 2 2"/>',
+  about: '<path d="M4 5.500A2.5 2.5 0 0 1 6.500 3h11A2.5 2.5 0 0 1 20 5.500v8a2.5 2.5 0 0 1-2.5 2.5H12l-5 5v-5h-.5A2.5 2.5 0 0 1 4 13.500z"/><path d="M10 7.800a2 2 0 1 1 2.600 2c-.4.200-.6.500-.6.900"/><path d="M12 13v.01"/>',
+  status: '<path d="M3 12h4l2.5-7 5 14 2.5-7h4"/>',
+  canary: '<path d="M9 3h6"/><path d="M10 3v6L4.800 18a2 2 0 0 0 1.700 3h11a2 2 0 0 0 1.700-3L14 9V3"/><path d="M7.500 14.500h9"/>',
+  game: '<path d="M7.500 7h9a5 5 0 0 1 4.900 4.200l.8 4.600a2.600 2.600 0 0 1-4.600 2L15.800 15.500H8.200L6.400 17.800a2.600 2.600 0 0 1-4.600-2l.8-4.600A5 5 0 0 1 7.500 7z"/><path d="M8 9.800v3M6.500 11.300h3"/><path d="M15.500 10.300v.01M17.500 12.300v.01"/>',
+  pages: '<rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/>',
+  contents: '<path d="M9 4 7 20M17 4l-2 16M4 9h16.500M3.500 15H20"/>',
+  search: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+  external: '<path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M18 14v4.500a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 4 18.500v-11A1.500 1.500 0 0 1 5.500 6H10"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  sound: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6"/><path d="M18 6.500a8 8 0 0 1 0 11"/>',
+};
+const { name, size = 24 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={paths[name]} />

@@ -1,0 +1,12 @@
+---
+import Mascot from './Mascot.astro';
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+const t = UI[Astro.props.lang];
+---
+<div class="widget gamecard needs-js" role="group" aria-label={t.gameName} data-widget data-nosnippet>
+  <Mascot />
+  <div class="gamecard-text"><p class="widget-title">{t.gameName}</p><p class="widget-hint">{t.gameCard}</p></div>
+  <button class="btn btn-small" type="button" data-open-game>{t.start}</button>
+</div>

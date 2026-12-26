@@ -1,0 +1,41 @@
+---
+/** Hero facts: three highlight cards, then one panel with all the others. */
+import FactIcon from './FactIcon.astro';
+import { UI } from '../i18n/ui';
+import { FACT_ICONS, FACT_LOOK, ROW_COLOURS } from '../lib/facts';
+import type { Lang, ArticleKey } from '../lib/pages';
+interface Props { facts: [string, string][]; lang: Lang; pageKey: ArticleKey }
+const { facts, lang, pageKey } = Astro.props;
+const t = UI[lang];
+const look = FACT_LOOK[pageKey];
+
+// No fact may get lost when the table in the .md file changes.
+const used = [...look.stats, ...look.rows].map((f) => f.row).sort((a, b) => a - b);
+if (used.join() !== facts.map((_, i) => i).join()) throw new Error(`src/lib/facts.ts does not match the fact table: ${lang} ${pageKey}`);
+
+const stats = look.stats.map((s) => {
+  const [label, value] = facts[s.row]!;
+  const big = s.big ? value.match(s.big)?.[0] : value;
+  if (!big) throw new Error(`No large part found in "${value}"`);
+  const at = value.indexOf(big);
+  const fill = s.stars && `--fill:${Math.round((parseFloat(big.replace(',', '.')) / 5) * 100)}%`;
+  return { ...s, label, big, fill, before: value.slice(0, at), after: value.slice(at + big.length) };
+});
+const rows = look.rows.map((r, i) => {
+  const [label, value] = facts[r.row]!;
+  return { ...r, label, value, colour: ROW_COLOURS[i]! };
+});
+const copyIcon = '<rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M6 15H5.500A1.500 1.500 0 0 1 4 13.500v-8A1.500 1.500 0 0 1 5.500 4h8A1.500 1.500 0 0 1 15 5.500V6"/>';
+---
+<div class="hf">
+  <dl class="hf-stats">
+    {stats.map((s, i) => (
+      <div class="hf-stat" data-tone={s.tone} style={`--i:${i}`}><dt><FactIcon path={FACT_ICONS[s.icon]} />{s.label}{s.dot && <span class:list={['hf-dot', s.dot === 'red' && 'is-red']} aria-hidden="true"></span>}</dt><dd>{s.before}<b class={s.word ? 'is-word' : undefined}>{s.big}</b>{s.after}{s.fill && <span class="hf-stars" style={s.fill} aria-hidden="true"></span>}</dd><FactIcon path={FACT_ICONS[s.icon]} class="hf-ghost" /></div>
+    ))}
+  </dl>
+  <dl class="hf-list">
+    {rows.map((r) => (
+      <div class:list={['hf-row', r.wide === 'always' && 'is-wide', r.wide === 'phone' && 'is-wide-sm']} style={`--ic:${r.colour}`}><span class="hf-chip" aria-hidden="true"><FactIcon path={FACT_ICONS[r.icon]} /></span><dt>{r.label}</dt><dd>{r.value}</dd>{r.copy && <button class="hf-copy" type="button" data-copy={r.value} data-done={t.copied} aria-label={`${t.copy}: ${r.value}`}><FactIcon path={copyIcon} /></button>}</div>
+    ))}
+  </dl>
+</div>

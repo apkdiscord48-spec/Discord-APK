@@ -1,0 +1,36 @@
+---
+/** Everything before the first H2. The order is the same on every screen. */
+import ActionButton from './ActionButton.astro';
+import DownloadButton from './DownloadButton.astro';
+import Facts from './Facts.astro';
+import HeroDevices from './HeroDevices.astro';
+import Logo from './Logo.astro';
+import { inline, type Hero } from '../lib/article';
+import { imageInfo } from '../lib/images';
+import { isInfo, type Lang, type PageKey } from '../lib/pages';
+interface Props { hero: Hero; buttonUrl?: string; lang: Lang; pageKey: PageKey; devices?: { computer: string; iphone: string } }
+const { hero, buttonUrl, lang, pageKey, devices } = Astro.props;
+const img = hero.image && imageInfo(hero.image.src);
+---
+<section class:list={['hero', hero.image && 'has-phone']}>
+  <h1 class="hero-title"><Logo alt="" size={60} /><span>{hero.h1}</span></h1>
+  <p class="hero-intro" set:html={inline(hero.intro)} />
+  {!isInfo(pageKey) && <Facts facts={hero.facts} lang={lang} pageKey={pageKey} />}
+  {hero.button && buttonUrl && (
+    <div class="hero-action">
+      {pageKey === 'home' ? <DownloadButton label={hero.button} href={buttonUrl} lang={lang} /> : <ActionButton label={hero.button} href={buttonUrl} />}
+      {devices && <HeroDevices lang={lang} {...devices} />}
+    </div>
+  )}
+  {hero.note && <p class="hero-note">{hero.note}</p>}
+  {hero.image && img && (
+    <div class="hero-phone" data-tilt>
+      <div class="phone">
+        <img src={hero.image.src} alt={hero.image.alt} width={img.w} height={img.h} fetchpriority="high" decoding="async" />
+      </div>
+      <span class="floaty floaty-a" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="floaty floaty-b" aria-hidden="true"><i></i><i></i></span>
+      <span class="floaty floaty-c" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  )}
+</section>

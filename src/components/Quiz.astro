@@ -1,0 +1,12 @@
+---
+/** Mini quiz. The questions are drawn by src/scripts/quiz.ts. Space is reserved in CSS. */
+import { QUIZ, UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<div class="widget quiz needs-js" role="group" aria-label={t.quiz} data-quiz={JSON.stringify(QUIZ[lang])} data-widget data-nosnippet>
+  <p class="widget-title">{t.quiz}</p>
+  <div class="quiz-stage" data-quiz-stage></div>
+</div>

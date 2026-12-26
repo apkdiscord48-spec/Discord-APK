@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { UI } from '../i18n/ui';
+import { INFO_PAGES, PAGES, type Lang } from '../lib/pages';
+import Contact from './Contact.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const t = UI[lang];
+---
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      {/* Five taps here start the secret party. */}
+      <div class="footer-logo" data-secret-tap><Logo /><span aria-hidden="true">{SITE_NAME}</span></div>
+      <LangSwitch lang={lang} alt={alt} />
+    </div>
+    <nav aria-label={t.pages}>
+      <ul class="footer-links">
+        {PAGES.map((p) => <li><a href={p[lang]}>{p.label[lang]}</a></li>)}
+      </ul>
+      <ul class="footer-links footer-info">
+        {INFO_PAGES.map((p) => <li><a href={p[lang]}>{p.label[lang]}</a></li>)}
+      </ul>
+    </nav>
+    {CONTACT_EMAIL && <p><Contact lang={lang} /></p>}
+    <p class="footer-legal">{t.legal}</p>
+  </div>
+</footer>
