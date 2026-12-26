@@ -1,0 +1,72 @@
+/* Article blocks: every H2 is its own panel. */
+.article { display: grid; gap: 28px; width: 100%; max-width: 856px; margin: 0 auto; padding: 0 16px; }
+.block { min-width: 0; padding: 26px 18px 16px; border-radius: 22px; background: rgb(43 45 49 / .96); border: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 14px); }
+.block h2 { display: flex; gap: 10px; color: var(--text); font-size: clamp(23px, 5.6vw, 29px); line-height: 1.22; font-weight: 800; letter-spacing: -.015em; margin-bottom: 18px; }
+.block h2::before { content: '#' / ''; color: var(--accent); filter: brightness(1.3); font-weight: 700; }
+.block h3 { color: var(--text); font-size: 20px; line-height: 1.3; font-weight: 700; margin-bottom: 10px; }
+.group { scroll-margin-top: calc(var(--header-h) + 20px); }
+.group + .group { margin-top: 34px; }
+.group p + p, .group * + .steps, .group * + .points, .steps + p, .points + p { margin-top: 16px; }
+.block a { text-underline-offset: 3px; font-weight: 600; }
+.block a:hover { color: #5CC8FF; }
+.block strong { color: var(--text); }
+code { padding: .12em .42em; border-radius: 6px; background: var(--rail); color: var(--text); font: 500 .88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Numbered steps, lit one after another when they come into view. */
+.steps { counter-reset: s; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--main); border: 1px solid var(--line); line-height: 1.5; }
+.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -2px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; }
+.steps li.lit::before { animation: lit .7s var(--pop); }
+@keyframes lit { 0% { background: var(--card); transform: scale(.7); } 50% { background: var(--green); transform: scale(1.2); box-shadow: 0 0 0 8px rgb(35 165 90 / .25); } }
+.points { display: grid; gap: 8px; }
+.points li { position: relative; padding: 10px 14px 10px 36px; border-radius: 12px; background: var(--main); line-height: 1.5; }
+.points li::before { content: ''; position: absolute; left: 15px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--main); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+th, td { padding: 12px 16px; text-align: left; }
+th { background: var(--rail); color: var(--text); font-weight: 700; white-space: nowrap; }
+td + td { min-width: 118px; }
+tbody tr + tr { border-top: 1px solid var(--line); }
+td:first-child { color: var(--text); font-weight: 600; }
+
+/* Images are never shown larger than their real size. */
+.shot { margin: 22px auto 0; max-width: var(--show); }
+.shot img { border-radius: 16px; background: var(--main); box-shadow: 0 10px 30px rgb(0 0 0 / .3); }
+.shot + p, .split + p { margin-top: 22px; }
+.shot-phone img { border-radius: 26px; border: 1px solid #4a4d55; }
+.again { display: flex; justify-content: center; margin: 26px 0; }
+
+/* FAQ as message cards. Question and answer are always visible. */
+.faq .group + .group { margin-top: 14px; }
+.faq .group:has(h3) { position: relative; padding: 16px 18px 18px 68px; border-radius: 16px; background: var(--main); border: 1px solid var(--line); }
+.faq .group:has(h3)::before { content: '?' / ''; position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 19px; line-height: 1; }
+.faq .group:nth-of-type(3n)::before { background: #C2307F; }
+.faq .group:nth-of-type(3n + 1)::before { background: #1A7F45; }
+.faq h3 { font-size: 18px; margin-bottom: 6px; }
+
+.reactions { display: flex; gap: 8px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.reactions button { min-width: 48px; height: 44px; border-radius: 12px; border: 1px solid transparent; background: #4E5058; font-size: 19px; line-height: 1; transition: transform .15s, background .15s; }
+.reactions button:hover { transform: translateY(-2px); background: #5D6069; }
+.reactions button[aria-pressed='true'] { background: var(--accent); border-color: #A9B1FF; }
+
+@media (max-width: 480px) {
+  .faq .group:has(h3) { padding: 16px; }
+  .faq .group:has(h3)::before { position: static; float: left; width: 32px; height: 32px; margin: -2px 10px 4px 0; font-size: 16px; }
+  .faq .group p { clear: left; }
+  table { font-size: 14px; }
+  th, td { padding: 10px 9px; }
+  td + td { min-width: 0; }
+  th { white-space: normal; }
+  .faq h3 { display: flow-root; }
+}
+@media (min-width: 700px) {
+  .article { gap: 36px; padding: 0 16px; }
+  /* 824 px panel minus 2 x 32 px leaves a text column of at most 760 px. */
+  .block { padding: 32px 31px 18px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) min(300px, 40%); gap: 32px; }
+  .split .shot { margin-top: 0; width: 100%; }
+  /* Every second screenshot moves to the other side. */
+  .group:nth-of-type(even) > .split { grid-template-columns: min(300px, 40%) minmax(0, 1fr); }
+  .group:nth-of-type(even) > .split .shot { order: -1; }
+}

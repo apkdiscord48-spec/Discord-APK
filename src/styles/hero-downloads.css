@@ -1,0 +1,86 @@
+/* Hero title with logo, hero order on phones, device links, desktop downloads. Loaded last: these rules win. */
+
+/* 1. Logo directly before the H1 (all pages) */
+.hero h1.hero-title{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;text-wrap:wrap}
+.hero-title img{display:block;width:50px;height:50px;border-radius:13px;box-shadow:0 8px 20px -8px #5865f2}
+.hero-title span{min-width:0;text-wrap:balance}
+@media (min-width:700px){.hero h1.hero-title{column-gap:16px}.hero-title img{width:60px;height:60px;border-radius:16px}}
+@media (min-width:1100px){.hero-title img{width:56px;height:56px}}
+@media (max-width:350px){.hero h1.hero-title{column-gap:9px}.hero-title img{width:42px;height:42px;border-radius:11px}}
+
+/* 2. Order below 1100 px: title, description, facts, button, note, phone */
+@media (max-width:1099px){
+ .hero .hero-title{order:0}
+ .hero .hero-intro{order:1}
+ .hero .hf{order:2}
+ .hero .hero-action{order:3}
+ .hero .hero-note{order:4}
+ .hero .hero-phone{order:5}
+}
+@media (max-width:699px){
+ .hero{gap:8px;padding-top:10px}
+ .hero .hero-intro{font-size:15px;line-height:1.4;color:#dbdee1}
+}
+.hero-intro strong{color:#fff;font-weight:700}
+
+@media (max-width:380px){
+ .hero{gap:7px}
+ .hero .hero-intro{font-size:14.5px;line-height:1.38}
+}
+@media (max-width:350px){.hf-copy{display:none}}
+@media (min-width:1100px){.has-phone .hero-phone{align-self:start}}
+@media (min-width:1100px) and (max-height:740px){
+ .hero.has-phone{gap:9px 64px;padding-top:14px}
+ .has-phone .hero-intro{font-size:15px;line-height:1.42}
+ .has-phone .hf{--hf-gap:8px}
+ .has-phone .hf-stat{padding:8px 14px 9px}
+}
+
+/* 3. Links to the other devices, next to or under the main button (home pages) */
+.hero-action:has(.hero-devices){display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.hero-devices{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hero-devices a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 13px;border:1px solid #ffffff1f;border-radius:12px;color:#f2f3f5;background:#232428d9;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.hero-devices svg{width:18px;height:18px;flex:none;color:var(--ic)}
+@media (max-width:699px){
+ .hero-devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%}
+ .hero-devices a{width:100%;padding:0 2px;gap:5px;font-size:13px}
+ .hero-devices svg{width:16px;height:16px}
+}
+@media (max-width:350px){.hero-devices svg{display:none}}
+@media (hover:hover){.hero-devices a:hover{background:#383a40;border-color:var(--ic);transform:translateY(-2px)}}
+
+/* 4. Desktop downloads (home pages) */
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.dd-card{--c1:#0b5c9e;--c2:#3f4fd0;position:relative;overflow:hidden;min-width:0;padding:16px;border:1px solid #ffffff14;border-radius:18px;background:#232428;transition:border-color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.dd-card[data-os=mac]{--c1:#7a3bc4;--c2:#a3276b}
+.dd-card[data-os=linux]{--c1:#146c43;--c2:#0d7f77;grid-column:1/-1}
+.dd-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.dd-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:12px;margin-bottom:13px}
+.dd-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.dd-icon svg{width:23px;height:23px}
+.block .dd h3{margin:0;font-size:18px;line-height:1.25}
+.dd-need{margin:1px 0 0;font-size:13.5px;line-height:1.3;color:#b5bac1}
+.dd-you{padding:4px 9px;border-radius:99px;color:#fff;background:#1d8449;font-size:12px;font-weight:700;white-space:nowrap}
+.dd-you[hidden]{display:none}
+.dd-links{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.dd-card[data-os=linux] .dd-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.block .dd-links a{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;column-gap:8px;height:100%;min-height:54px;padding:8px 8px 8px 13px;border-radius:13px;color:#fff;background:#383a40;text-decoration:none;transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.dd-links b{display:block;font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.dd-links small{display:block;font-size:12.5px;font-weight:500;line-height:1.3;color:#c7cad1}
+.dd-arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ffffff1a}
+.dd-arrow svg{width:17px;height:17px}
+.dd-card.is-you{border-color:#23a55a}
+@media (hover:hover){
+ .dd-card:hover{border-color:#ffffff38}
+ .block .dd-links a:hover{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));transform:translateY(-2px)}
+ .dd-links a:hover .dd-arrow svg{animation:dd-drop .6s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes dd-drop{0%{transform:translateY(-6px)}to{transform:none}}
+@media (max-width:860px){.dd-card[data-os=linux] .dd-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.dd{grid-template-columns:minmax(0,1fr)}.dd-card{padding:14px}}
+@media (max-width:350px){.dd-card[data-os=linux] .dd-links{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hero-devices a,.dd *,.dd-card{transition:none!important;animation:none!important}}
+
+/* Canary and PTB cards: titles are plain text, so the table of contents and the heading order stay as written. */
+.dd-title{margin:0;font-size:18px;font-weight:700;line-height:1.25;color:#f2f3f5}
+.block .dd .dd-title+.dd-need{margin-top:1px}

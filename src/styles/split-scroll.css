@@ -1,0 +1,10 @@
+/* Text and screenshot travel together while scrolling (tablet and desktop). No parent of .split may use overflow hidden/auto or contain: paint. Loaded last. */
+@media (min-width:700px){
+ .split{align-items:start}
+ .split .split-text,.split .shot{align-self:start;position:sticky}
+ /* the text stays beside the visible part of the picture until the picture ends */
+ .split .split-text{top:clamp(calc(var(--header-h) + 24px),26vh,250px)}
+ .split .shot{top:calc(var(--header-h) + 20px)}
+}
+@media (min-width:700px) and (max-height:560px){.split .split-text,.split .shot{position:static}}
+.split-text p+p{margin-top:14px}
