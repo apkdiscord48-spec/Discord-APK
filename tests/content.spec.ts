@@ -100,7 +100,11 @@ for (const s of sources) {
       await page.goto(s.url);
       const links = await page.locator('a[href]').evaluateAll((n) => (n as HTMLAnchorElement[]).map((a) => ({ href: a.getAttribute('href')!, rel: a.rel, target: a.target })));
       for (const href of new Set(links.map((l) => l.href).filter((h) => h.startsWith('/')))) {
-        expect((await request.get(href, { maxRedirects: 0 })).status(), href).toBe(200);
+        const res = await request.get(href, { maxRedirects: 0 });
+        expect(res.status(), href).toBe(200);
+        // A link to one part of a page needs that part to exist.
+        const id = href.split('#')[1];
+        if (id) expect((await res.text()).split(` id="${id}"`).length, href).toBe(2);
       }
       for (const href of links.map((l) => l.href).filter((h) => h.startsWith('#'))) {
         expect(await page.locator(`[id="${href.slice(1)}"]`).count(), href).toBe(1);
@@ -158,6 +162,7 @@ for (const s of sources) {
       const en = SITE + (s.lang === 'tr' ? s.alt : s.url);
       expect(await attr('html', 'lang')).toBe(s.lang);
       expect(await attr('meta[name=description]', 'content')).toBe(s.meta);
+      expect(await attr('meta[name=robots]', 'content')).toBe('index, follow, max-image-preview:large');
       expect(await attr('link[rel=canonical]', 'href')).toBe(SITE + s.url);
       expect(await attr('link[hreflang=tr]', 'href')).toBe(tr);
       expect(await attr('link[hreflang=en]', 'href')).toBe(en);
@@ -219,6 +224,14 @@ test('build output: pages, sitemap, robots, 404 and forbidden names', async ({ p
   expect((map.match(/hreflang="tr"/g) ?? []).length).toBe(16);
   expect((map.match(/hreflang="en"/g) ?? []).length).toBe(16);
   expect((map.match(/hreflang="x-default"/g) ?? []).length).toBe(16);
+  expect((map.match(/<lastmod>2026-12-26/g) ?? []).length).toBe(16);
+  expect(readFileSync('dist/_redirects', 'utf8')).toContain('/sitemap.xml /sitemap-index.xml 301');
+  // Every page is in llms.txt with its description, and every article gets links from at least two others.
+  const llms = readFileSync('dist/llms.txt', 'utf8');
+  for (const s of sources) expect(llms).toContain(`(${SITE}${s.url}): ${s.meta}`);
+  for (const s of sources.filter((x) => !isInfo(x))) {
+    expect(sources.filter((x) => x.url !== s.url && new RegExp(`\\]\\(${s.url}[#)]`).test(x.body)).length, s.url).toBeGreaterThanOrEqual(2);
+  }
   const manifest = JSON.parse(readFileSync('dist/site.webmanifest', 'utf8'));
   expect(manifest.name).toBe('Discord APK');
 
