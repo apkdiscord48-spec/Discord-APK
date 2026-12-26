@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { SITE_URL } from './src/config';
-import { ALL_PAGES } from './src/lib/pages';
+import { ALL_PAGES, TEXTS_UPDATED } from './src/lib/pages';
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 
@@ -27,6 +27,7 @@ export default defineConfig({
             { lang: 'x-default', url: abs(page.tr) },
           ];
         }
+        item.lastmod = TEXTS_UPDATED;
         return item;
       },
     }),
