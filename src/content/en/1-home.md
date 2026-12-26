@@ -40,7 +40,7 @@ Discord puts text chat, voice chat, video calls and screen sharing in one app. A
 
 Every community gathers on its own server, and channels keep the topics apart. You can open one channel for your game squad and another for study notes. A free account joins up to 100 servers, and Nitro doubles that to 200.
 
-You enter a server with an invite link. To create your own on a phone, tap the plus icon in the server list, pick a template and give the server a name. You can add text and voice channels later from your phone too.
+You [enter a server with an invite link](/en/what-is-discord/#joining-and-creating-a-server). To create your own on a phone, tap the plus icon in the server list, pick a template and give the server a name. You can add text and voice channels later from your phone too.
 
 ![Text and voice channel list of a server in the Discord mobile app](/images/discord-sunucular-ve-kanallar.webp)
 
@@ -48,7 +48,7 @@ You enter a server with an invite link. To create your own on a phone, tap the p
 
 Tap a voice channel and you start talking to everyone in it, with no need to call anyone. Discord encrypts voice and video calls end to end. Text messages don't get that protection, so keep passwords and other sensitive details out of chat.
 
-If your friends can't hear you, turn on the microphone permission for Discord in your phone settings. The microphone icon mutes your own voice, and the headphone icon mutes what you hear. Voice chat uses about 30 MB per hour, so it works well on mobile data.
+If your friends can't hear you, turn on the microphone permission for Discord in your phone settings. The microphone icon mutes your own voice, and the headphone icon mutes what you hear. Voice chat uses [about 30 MB per hour](/en/what-is-discord/#how-much-data-does-discord-use), so it works well on mobile data.
 
 ![Voice channel with two people in the Discord mobile app](/images/discord-sesli-sohbet.webp)
 
@@ -81,7 +81,7 @@ Discord 359.24 brings bug fixes and performance improvements. Discord Inc. publi
 
 ![Discord Android app settings with items marked as new](/images/discord-apk-son-surum.webp)
 
-Discord updates often. APK archives listed four stable versions in December 2026 alone: 357.17, 358.15, 359.20 and 359.24. With an app that moves this fast, use the current APK instead of a file you saved months ago. To try new features before everyone else, see our [Discord Canary](/en/discord-canary/) page.
+Discord updates often. APK archives listed four [stable versions](/en/discord-canary/#stable-vs-ptb-vs-canary) in December 2026 alone: 357.17, 358.15, 359.20 and 359.24. With an app that moves this fast, use the current APK instead of a file you saved months ago. To try new features before everyone else, see our [Discord Canary](/en/discord-canary/) page.
 
 ## Older Versions of Discord APK
 
@@ -91,7 +91,7 @@ You can go back to an earlier stable version if the new one causes trouble on yo
 
 ## Discord for PC: Windows, Mac and Linux
 
-Computers don't run APK files, so you need the desktop version of Discord. The buttons below download the installer straight from Discord's own server and always give you the newest version. Discord has dropped support for 32-bit Windows and for Windows 7, 8 and 8.1. The access block in Turkey also covers discord.com, so the buttons may not work on some connections there.
+Computers don't run APK files, so you need the desktop version of Discord. The buttons below download the installer straight from Discord's own server and always give you the newest version. Discord has dropped support for 32-bit Windows and for Windows 7, 8 and 8.1. The [access block in Turkey](/en/is-discord-banned-in-turkey/#why-and-when-was-discord-banned) also covers discord.com, so the buttons may not work on some connections there.
 
 ![Main screen of the Discord desktop app](/images/discord-pc-indir.webp)
 
@@ -105,7 +105,7 @@ Computers don't run APK files, so you need the desktop version of Discord. The b
 
 ## Discord for iPhone
 
-An iPhone can't open APK files, so don't trust any file called "Discord APK iOS". Discord offers its iPhone version through the App Store and requires iOS 16.0 or newer. The app left the Turkish App Store in October 2024, after the access block.
+An iPhone can't open APK files, so don't trust any file called "Discord APK iOS". Discord offers its iPhone version through the App Store and requires iOS 16.0 or newer. The app [left the Turkish App Store](/en/is-discord-banned-in-turkey/#was-discord-removed-from-the-play-store) in October 2024, after the access block.
 
 ![Discord profile screen on an iPhone](/images/discord-iphone.webp)
 
@@ -119,7 +119,7 @@ Check three things before you install: the package name, the file size and the p
 
 ### Is Discord APK free?
 
-Yes, you download and use Discord APK for free. You don't pay for messaging, voice chat or servers. A Nitro subscription is optional and adds bigger files, HD streaming and custom emoji. If the app is new to you, start with [What is Discord](/en/what-is-discord/).
+Yes, you download and use Discord APK for free. You don't pay for messaging, voice chat or servers. [A Nitro subscription](/en/what-is-discord/#is-discord-free-or-paid) is optional and adds bigger files, HD streaming and custom emoji. If the app is new to you, start with [What is Discord](/en/what-is-discord/).
 
 ### How do I update Discord APK?
 

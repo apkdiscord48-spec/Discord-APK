@@ -10,11 +10,11 @@ This site is an independent guide to Discord for Android and the questions peopl
 
 ## How We Check the Facts
 
-We compare Google Play and APK archives for the version number, size and Android requirement. Login, account and error steps come from Discord's own support pages. For the access block, we check BTK records, official statements and news sources.
+We compare Google Play and APK archives for the [version number, size and Android requirement](/en/#discord-apk-info-version-size-and-android-support). [Login, account and error steps](/en/discord-login/) come from Discord's own support pages. For [the access block](/en/is-discord-banned-in-turkey/), we check BTK records, official statements and news sources.
 
 ## When We Update Pages
 
-We update the home page when a new stable version comes out, and the status page when the access situation changes. The date on the status page shows the day of our last check.
+We update the home page when a new [stable version](/en/discord-canary/#stable-vs-ptb-vs-canary) comes out, and the status page when the access situation changes. The date on the status page shows the day of our last check.
 
 ## What You Won't Find Here
 

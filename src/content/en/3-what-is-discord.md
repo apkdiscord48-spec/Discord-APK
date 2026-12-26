@@ -37,7 +37,7 @@ Jason Citron and Stanislav Vishnevskiy launched Discord in the United States in 
 ## How to Use Discord
 
 1. Install the [Discord APK](/en/) or open discord.com on a computer.
-2. Create a free account with your email address.
+2. [Create a free account](/en/discord-login/#discord-sign-up-how-to-create-an-account) with your email address.
 3. Join a server through an invite link, or start your own.
 4. Type in a text channel, or tap a voice channel to start talking.
 
@@ -55,7 +55,7 @@ Tap a channel with a speaker icon and you enter the room. You can mute your micr
 
 ## Is Discord Free or Paid?
 
-Discord's core features are free. A Nitro subscription adds larger files, higher streaming quality and custom emoji. In the United States, Nitro Basic costs $2.99 a month and Nitro costs $9.99 a month. Prices differ by country and change over time, so check the current amount before you buy.
+[Discord's core features](/en/#main-features-of-discord-apk) are free. A Nitro subscription adds larger files, higher streaming quality and custom emoji. In the United States, Nitro Basic costs $2.99 a month and Nitro costs $9.99 a month. Prices differ by country and change over time, so check the current amount before you buy.
 
 ![Discord Nitro Basic and Nitro features compared](/images/discord-nitro.webp)
 
@@ -67,9 +67,9 @@ Discord's core features are free. A Nitro subscription adds larger files, higher
 
 ## Is Discord Safe?
 
-Discord itself is a trustworthy app, and the real risk comes from strangers. Scammers send fake Nitro gifts, QR codes and suspicious files. Don't open links from people you don't know, and turn on two-factor authentication. If your child uses Discord, the Family Center connects their account to yours.
+Discord itself is a trustworthy app, and the real risk comes from strangers. Scammers send fake Nitro gifts, QR codes and suspicious files. Don't open links from people you don't know, and [turn on two-factor authentication](/en/discord-login/#discord-account-security). If your child uses Discord, the Family Center connects their account to yours.
 
-Discord encrypts voice and video calls end to end. Text messages don't get the same protection. Keep ID, card and password details out of chat.
+Discord [encrypts voice and video calls](/en/#voice-and-video-chat) end to end. Text messages don't get the same protection. Keep ID, card and password details out of chat.
 
 ## Discord Alternatives and Similar Apps
 
@@ -88,4 +88,4 @@ You have to be at least 13 to use Discord. Some countries raise the limit to as 
 
 ### How much data does Discord use?
 
-Voice chat uses about 30 MB an hour, so 1 GB gives you around 33 hours of talking. A one-on-one video call uses about 270 MB an hour. Screen sharing uses the most data and reaches 1.5 GB an hour at 720p.
+Voice chat uses about 30 MB an hour, so 1 GB gives you around 33 hours of talking. A one-on-one video call uses about 270 MB an hour. [Screen sharing uses the most data](/en/#screen-sharing-on-mobile) and reaches 1.5 GB an hour at 720p.

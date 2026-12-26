@@ -14,4 +14,4 @@ The Discord name, logo, app and the interface shown in the screenshots belong to
 
 ## Accuracy
 
-We check our information regularly, but versions and access rules can change quickly. Before you install a file, check its package name and size yourself. Nothing on these pages is legal advice.
+We check our information regularly, but versions and access rules can change quickly. Before you install a file, [check its package name and size](/en/#is-discord-apk-safe) yourself. Nothing on these pages is legal advice.

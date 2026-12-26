@@ -41,7 +41,7 @@ Open the Discord app and tap the login button. Enter your email or phone number 
 
 ### Login on the Desktop App
 
-The desktop app runs on Windows 10 or newer and on macOS 12 or newer. Open the app, enter the same account details and press the login button. Discord keeps you signed in, so you won't type your password every time.
+[The desktop app runs on Windows 10 or newer](/en/#discord-for-pc-windows-mac-and-linux) and on macOS 12 or newer. Open the app, enter the same account details and press the login button. Discord keeps you signed in, so you won't type your password every time.
 
 ### Discord Login with a QR Code
 
@@ -74,7 +74,7 @@ Press the register button in the app or on discord.com and fill in the form. Dis
 - A strong password
 - Your date of birth
 
-Discord requires users to be at least 13, and some countries raise that to 16. Enter your real date of birth, because Discord suspends accounts below the age limit. Choose a password you don't use anywhere else.
+Discord [requires users to be at least 13](/en/what-is-discord/#what-age-is-discord-for), and some countries raise that to 16. Enter your real date of birth, because Discord suspends accounts below the age limit. Choose a password you don't use anywhere else.
 
 ### Email and Phone Verification
 
@@ -94,7 +94,7 @@ Check your inbox first, because Discord also notifies your old address when some
 
 ## Can't Log In to Discord: Possible Reasons
 
-Four things cause most login problems: a wrong password, a missing verification code, a server outage or an access block. Start by making sure other websites open. Then look for an outage on discordstatus.com. If both checks come back clean, move on to the points below.
+Four things cause most login problems: a wrong password, a missing verification code, [a server outage](/en/is-discord-banned-in-turkey/#is-discord-down-how-to-check-server-status) or an access block. Start by making sure other websites open. Then look for an outage on discordstatus.com. If both checks come back clean, move on to the points below.
 
 ### Verification Code Not Arriving
 
@@ -118,7 +118,7 @@ Open the Account page in User Settings and choose the delete account option. You
 
 ### Can I use Discord without downloading the app?
 
-Yes, you can log in with Discord Web in your computer's browser. Text chat, voice channels and screen sharing all work there. On a phone you need the app, because Discord doesn't support mobile browsers.
+Yes, you can log in with Discord Web in your computer's browser. Text chat, [voice channels](/en/what-is-discord/#talking-in-a-voice-channel) and screen sharing all work there. On a phone you need the app, because Discord doesn't support mobile browsers.
 
 ### Can I log in to Discord with a token?
 

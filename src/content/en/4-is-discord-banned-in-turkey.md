@@ -45,7 +45,7 @@ The night of December 14, 2026 showed this well. Users in Turkey reported connec
 
 ## Discord Not Connecting or Not Opening: How to Fix It
 
-If you're in Turkey, the access block is the first reason. Reinstalling the app changes nothing in that case. If you're in another country, check your internet connection, your app version and the status page in that order. If your version is old, install the [current Discord APK](/en/).
+If you're in Turkey, the access block is the first reason. Reinstalling the app changes nothing in that case. If you're in another country, check your internet connection, [your app version](/en/#how-do-i-update-discord-apk) and the status page in that order. If your version is old, install the [current Discord APK](/en/).
 
 ## Common Discord Errors
 
@@ -63,11 +63,11 @@ The desktop app gets stuck on "Update Failed" when it can't download the update 
 
 ### Stuck on Checking for Updates or Starting
 
-"Checking for updates" means the app is waiting for the update server. Check your internet connection, close Discord in Task Manager and open it again as administrator. "Starting" means the update step is done and the problem sits in your local files. In that case, delete the Discord folder inside %appdata% and log in again.
+"Checking for updates" means the app is waiting for the update server. Check your internet connection, close Discord in Task Manager and open it again as administrator. "Starting" means the update step is done and the problem sits in your local files. In that case, delete the Discord folder inside %appdata% and [log in again](/en/discord-login/#login-on-the-desktop-app).
 
 ### Awaiting Endpoint Error
 
-This message appears while you join a voice channel and Discord can't find a voice server for you. Leave the channel and join again. If you manage the server, change the voice region in the channel settings. If the error continues on every server, check the voice service on the status page.
+This message appears while you [join a voice channel](/en/what-is-discord/#talking-in-a-voice-channel) and Discord can't find a voice server for you. Leave the channel and join again. If you manage the server, change the voice region in the channel settings. If the error continues on every server, check the voice service on the status page.
 
 ### RTC Connecting Error
 
@@ -77,11 +77,11 @@ This message appears while you join a voice channel and Discord can't find a voi
 
 ### Does the block delete my Discord account?
 
-No, the block only cuts the connection and doesn't touch your account. Your messages and servers stay on Discord's side. Discord does say it may delete accounts that stay inactive for two years. Accounts past that point are at risk.
+No, the block only cuts the connection and doesn't touch your account. Your messages and servers stay on Discord's side. Discord does say it [may delete accounts](/en/discord-login/#deleting-a-discord-account) that stay inactive for two years. Accounts past that point are at risk.
 
 ### Was Discord removed from the Play Store?
 
-Yes, the app left the Turkish App Store in October 2024 and then Google Play in the same month. The court order covers the store pages along with the web addresses. Stores in other countries still offer Discord.
+Yes, the app left the Turkish App Store in October 2024 and then [Google Play](/en/#what-is-the-difference-between-the-apk-and-the-play-store-version) in the same month. The court order covers the store pages along with the web addresses. Stores in other countries still offer Discord.
 
 ### In which countries is Discord banned?
 
