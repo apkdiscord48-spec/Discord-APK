@@ -41,7 +41,7 @@ Discord uygulamasını açın ve giriş düğmesine dokunun. E-posta veya telefo
 
 ### Masaüstü Uygulamasından Giriş
 
-Masaüstü uygulaması Windows 10 ve üzerinde, Mac tarafında macOS 12 ve üzerinde çalışır. Uygulamayı açın, aynı hesap bilgilerini girin ve giriş düğmesine basın. Discord oturumunuzu açık tutar, bu yüzden her açılışta şifre yazmazsınız.
+[Masaüstü uygulaması Windows 10 ve üzerinde](/#bilgisayar-icin-discord-indir-windows-mac-ve-linux), Mac tarafında macOS 12 ve üzerinde çalışır. Uygulamayı açın, aynı hesap bilgilerini girin ve giriş düğmesine basın. Discord oturumunuzu açık tutar, bu yüzden her açılışta şifre yazmazsınız.
 
 ### QR Kod ile Discord Giriş
 
@@ -74,7 +74,7 @@ Discord'a üye olmak için uygulamadaki veya discord.com adresindeki Kaydol dü�
 - Güçlü bir şifre
 - Doğum tarihi
 
-Discord en az 13 yaş şartı arıyor, bazı ülkelerde bu sınır 16'ya çıkıyor. Doğum tarihinizi doğru yazın, çünkü Discord yaş sınırının altındaki hesapları askıya alıyor. Başka hiçbir yerde kullanmadığınız bir şifre seçin.
+Discord [en az 13 yaş şartı](/discord-nedir/#discord-kac-yas-icin-uygun) arıyor, bazı ülkelerde bu sınır 16'ya çıkıyor. Doğum tarihinizi doğru yazın, çünkü Discord yaş sınırının altındaki hesapları askıya alıyor. Başka hiçbir yerde kullanmadığınız bir şifre seçin.
 
 ### E-posta ve Telefon Doğrulama
 
@@ -94,7 +94,7 @@ Giriş ekranında e-posta adresinizi yazın ve şifremi unuttum bağlantısına 
 
 ## Discord'a Giriş Yapılamıyor: Olası Nedenler
 
-Giriş sorununun arkasında genelde dört neden var: yanlış şifre, eksik doğrulama kodu, sunucu kesintisi veya erişim engeli. Önce başka bir sitenin açıldığından emin olun. Ardından discordstatus.com adresinde kesinti kaydı arayın. İki kontrol de temizse aşağıdaki maddelere geçin.
+Giriş sorununun arkasında genelde dört neden var: yanlış şifre, eksik doğrulama kodu, [sunucu kesintisi](/discord-acildi-mi/#discord-coktu-mu-sunucu-durumu-nasil-kontrol-edilir) veya erişim engeli. Önce başka bir sitenin açıldığından emin olun. Ardından discordstatus.com adresinde kesinti kaydı arayın. İki kontrol de temizse aşağıdaki maddelere geçin.
 
 ### Doğrulama Kodu Gelmiyor
 
@@ -118,7 +118,7 @@ Kullanıcı Ayarları içindeki Hesap bölümünü açın ve hesabı sil seçene
 
 ### Uygulama indirmeden Discord kullanılır mı?
 
-Evet, bilgisayar tarayıcınızdan Discord Web ile giriş yaparsınız. Yazılı sohbet, sesli kanallar ve ekran paylaşımı tarayıcıda da çalışır. Telefonda ise Discord mobil tarayıcıları desteklemediği için uygulama gerekir.
+Evet, bilgisayar tarayıcınızdan Discord Web ile giriş yaparsınız. Yazılı sohbet, [sesli kanallar](/discord-nedir/#sesli-kanalda-konusma) ve ekran paylaşımı tarayıcıda da çalışır. Telefonda ise Discord mobil tarayıcıları desteklemediği için uygulama gerekir.
 
 ### Discord token ile giriş yapılır mı?
 

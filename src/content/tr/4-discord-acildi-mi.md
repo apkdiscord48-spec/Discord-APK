@@ -45,7 +45,7 @@ Discord'un resmi durum sayfası discordstatus.com, mesajlaşma, ses ve mobil uyg
 
 ## Discord Neden Açılmıyor?
 
-Türkiye'deyseniz ilk neden erişim engeli. Uygulamayı silip yeniden kurmak bu durumda sonucu değiştirmez. Yurt dışındaysanız internet bağlantınızı, uygulama sürümünüzü ve durum sayfasını sırayla kontrol edin. Eski bir sürüm kullanıyorsanız [güncel Discord APK](/) dosyasını kurun.
+Türkiye'deyseniz ilk neden erişim engeli. Uygulamayı silip yeniden kurmak bu durumda sonucu değiştirmez. Yurt dışındaysanız internet bağlantınızı, [uygulama sürümünüzü](/#discord-apk-nasil-guncellenir) ve durum sayfasını sırayla kontrol edin. Eski bir sürüm kullanıyorsanız [güncel Discord APK](/) dosyasını kurun.
 
 ## Sık Görülen Discord Hataları
 
@@ -63,11 +63,11 @@ Masaüstü uygulaması güncelleme dosyasını indiremediğinde "Update Failed" 
 
 ### Discord Checking for Updates veya Starting Ekranında Kalıyor
 
-"Checking for updates" yazısı, uygulamanın güncelleme sunucusunu beklediğini gösterir. İnternet bağlantınızı kontrol edin, Görev Yöneticisi'nden Discord'u kapatın ve uygulamayı yönetici olarak açın. "Starting" ekranı ise güncelleme adımının bittiğini, sorunun yerel dosyalarda olduğunu anlatır. Bu durumda %appdata% içindeki Discord klasörünü silin ve yeniden giriş yapın.
+"Checking for updates" yazısı, uygulamanın güncelleme sunucusunu beklediğini gösterir. İnternet bağlantınızı kontrol edin, Görev Yöneticisi'nden Discord'u kapatın ve uygulamayı yönetici olarak açın. "Starting" ekranı ise güncelleme adımının bittiğini, sorunun yerel dosyalarda olduğunu anlatır. Bu durumda %appdata% içindeki Discord klasörünü silin ve [yeniden giriş yapın](/discord-giris/#masaustu-uygulamasindan-giris).
 
 ### Discord Bitiş Noktası Bekleniyor Hatası
 
-Bu uyarı sesli kanala bağlanırken, Discord size uygun ses sunucusunu bulamadığında çıkar. Kanaldan ayrılıp yeniden girin. Sunucu yöneticisiyseniz kanal ayarlarından ses bölgesini değiştirin. Hata bütün sunucularda sürüyorsa durum sayfasında ses servisine bakın.
+Bu uyarı [sesli kanala bağlanırken](/discord-nedir/#sesli-kanalda-konusma), Discord size uygun ses sunucusunu bulamadığında çıkar. Kanaldan ayrılıp yeniden girin. Sunucu yöneticisiyseniz kanal ayarlarından ses bölgesini değiştirin. Hata bütün sunucularda sürüyorsa durum sayfasında ses servisine bakın.
 
 ### Discord RTC Bağlanıyor Hatası
 
@@ -77,11 +77,11 @@ Bu uyarı sesli kanala bağlanırken, Discord size uygun ses sunucusunu bulamad�
 
 ### Erişim engeli Discord hesabımı siler mi?
 
-Hayır, erişim engeli yalnızca bağlantıyı keser, hesabınıza dokunmaz. Mesajlarınız ve sunucularınız Discord'un sunucularında kalır. Ancak Discord iki yıl boyunca kullanmadığınız hesapları silebileceğini açıklıyor. Bu süreyi aşan hesaplar risk taşıyor.
+Hayır, erişim engeli yalnızca bağlantıyı keser, hesabınıza dokunmaz. Mesajlarınız ve sunucularınız Discord'un sunucularında kalır. Ancak Discord iki yıl boyunca kullanmadığınız [hesapları silebileceğini](/discord-giris/#discord-hesap-silme) açıklıyor. Bu süreyi aşan hesaplar risk taşıyor.
 
 ### Discord Play Store'dan kaldırıldı mı?
 
-Evet, uygulama Ekim 2024'te önce Türkiye App Store'undan, ardından Google Play'den kalktı. Mahkeme kararı web adresleriyle birlikte mağaza sayfalarını da kapsıyor. Diğer ülkelerdeki mağazalar Discord'u sunmaya devam ediyor.
+Evet, uygulama Ekim 2024'te önce Türkiye App Store'undan, ardından [Google Play'den kalktı](/#discord-apk-ile-play-store-surumu-arasindaki-fark-nedir). Mahkeme kararı web adresleriyle birlikte mağaza sayfalarını da kapsıyor. Diğer ülkelerdeki mağazalar Discord'u sunmaya devam ediyor.
 
 ### Discord hangi ülkelerde yasak?
 

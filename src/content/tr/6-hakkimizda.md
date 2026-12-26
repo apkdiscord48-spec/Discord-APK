@@ -10,11 +10,11 @@ Bu site, Türkiye'deki kullanıcılar için Discord'un Android sürümünü ve s
 
 ## Bilgileri Nasıl Kontrol Ediyoruz?
 
-Sürüm numarası, boyut ve Android şartı için Google Play ile APK arşivlerini karşılaştırıyoruz. Giriş, hesap ve hata adımlarını Discord'un kendi destek sayfalarından alıyoruz. Erişim engeli için BTK kayıtlarına, resmi açıklamalara ve haber kaynaklarına bakıyoruz.
+[Sürüm numarası, boyut ve Android şartı](/#discord-apk-bilgileri-surum-boyut-ve-android-uyumlulugu) için Google Play ile APK arşivlerini karşılaştırıyoruz. [Giriş, hesap ve hata adımlarını](/discord-giris/) Discord'un kendi destek sayfalarından alıyoruz. [Erişim engeli](/discord-acildi-mi/) için BTK kayıtlarına, resmi açıklamalara ve haber kaynaklarına bakıyoruz.
 
 ## Sayfaları Ne Zaman Güncelliyoruz?
 
-Yeni bir kararlı sürüm çıktığında ana sayfayı, erişim durumu değiştiğinde ilgili sayfayı güncelliyoruz. Erişim durumu sayfasındaki tarih, son kontrolü yaptığımız günü gösterir.
+Yeni bir [kararlı sürüm](/discord-canary/#stable-ptb-ve-canary-arasindaki-farklar) çıktığında ana sayfayı, erişim durumu değiştiğinde ilgili sayfayı güncelliyoruz. Erişim durumu sayfasındaki tarih, son kontrolü yaptığımız günü gösterir.
 
 ## Bu Sitede Neler Yok?
 

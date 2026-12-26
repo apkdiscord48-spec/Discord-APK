@@ -48,7 +48,7 @@ PTB, Public Test Build ifadesinin kısaltması ve Discord'un masaüstü beta sü
 
 ## Discord Canary Nasıl İndirilir?
 
-Aşağıdaki düğmeler Discord Canary kurulum dosyasını doğrudan Discord'un kendi sunucusundan indirir. Kurulum normal Discord ile aynı ilerler ve aynı hesapla giriş yaparsınız. Kurmadan denemek isterseniz tarayıcıda canary.discord.com adresini açın. Türkiye'deki erişim engeli yüzünden bu düğmeler bazı bağlantılarda çalışmayabilir.
+Aşağıdaki düğmeler Discord Canary kurulum dosyasını doğrudan Discord'un kendi sunucusundan indirir. Kurulum normal Discord ile aynı ilerler ve [aynı hesapla giriş yaparsınız](/discord-giris/#discorda-nasil-girilir). Kurmadan denemek isterseniz tarayıcıda canary.discord.com adresini açın. [Türkiye'deki erişim engeli](/discord-acildi-mi/) yüzünden bu düğmeler bazı bağlantılarda çalışmayabilir.
 
 ### Windows İçin Discord Canary
 
@@ -56,7 +56,7 @@ Aşağıdaki düğmeler Discord Canary kurulum dosyasını doğrudan Discord'un 
 2. İnen kurulum dosyasını çalıştırın.
 3. Discord Canary açılınca hesabınızla giriş yapın.
 
-Windows sürümü Windows 10 veya üzerini ve 64 bit işlemci istiyor. Kurulum normal Discord'un yerine geçmez, yanına ayrı bir uygulama ekler. Masaüstünde iki farklı simge görürsünüz.
+Windows sürümü Windows 10 veya üzerini ve 64 bit işlemci istiyor. Kurulum [normal Discord'un yerine geçmez](/#bilgisayar-icin-discord-indir-windows-mac-ve-linux), yanına ayrı bir uygulama ekler. Masaüstünde iki farklı simge görürsünüz.
 
 ### Mac ve Linux İçin Discord Canary
 
@@ -68,7 +68,7 @@ PTB kurulum dosyasını da aşağıdaki düğmelerle Discord'un kendi sunucusund
 
 ## Android'de Canary Var mı? Discord Alpha ve Beta
 
-Android'de Canary adında bir uygulama yok. Discord aynı işi Google Play üzerindeki Alpha ve Beta kanallarıyla yapıyor. 25 Aralık 2026'da Stable 359.24, Alpha ise 361.5 sürümündeydi. "Discord Canary APK" adıyla paylaşılan dosyalar bu yüzden şüpheli.
+Android'de Canary adında bir uygulama yok. Discord aynı işi Google Play üzerindeki Alpha ve Beta kanallarıyla yapıyor. 25 Aralık 2026'da Stable 359.24, Alpha ise 361.5 sürümündeydi. ["Discord Canary APK" adıyla paylaşılan dosyalar](/#discord-apk-guvenli-mi) bu yüzden şüpheli.
 
 Alpha kanalına katılmak için Discord'un test grubuna Google hesabınızla girmeniz gerekiyor. Alpha ve Beta, telefonunuzdaki normal Discord'un yerine geçer. Kararlı sürüme dönmek için uygulamayı kaldırın ve [Discord APK](/) son sürümünü kurun.
 
@@ -80,7 +80,7 @@ Canary, Discord'un kendi yazılımı, bu yüzden resmi kaynaktan indirdiğinizde
 
 ### Canary ile normal Discord aynı anda kullanılır mı?
 
-Evet, bilgisayarda iki uygulama yan yana çalışır. İsterseniz birinde ana hesabınızı, diğerinde ikinci hesabınızı açık tutarsınız. Android'de ise Alpha normal uygulamanın yerine geçtiği için ikisini birlikte kullanamazsınız.
+Evet, bilgisayarda iki uygulama yan yana çalışır. İsterseniz birinde ana hesabınızı, diğerinde [ikinci hesabınızı](/discord-giris/#ayni-anda-iki-discord-hesabi-kullanilir-mi) açık tutarsınız. Android'de ise Alpha normal uygulamanın yerine geçtiği için ikisini birlikte kullanamazsınız.
 
 ### Discord Canary nasıl kaldırılır?
 

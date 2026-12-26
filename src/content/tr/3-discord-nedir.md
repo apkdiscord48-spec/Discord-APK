@@ -37,7 +37,7 @@ Discord bir ABD şirketi. Jason Citron ve Stanislav Vishnevskiy uygulamayı May�
 ## Discord Nasıl Kullanılır?
 
 1. [Discord APK](/) dosyasını kurun veya bilgisayardan discord.com adresini açın.
-2. E-posta adresinizle ücretsiz hesap oluşturun.
+2. E-posta adresinizle [ücretsiz hesap oluşturun](/discord-giris/#discord-hesap-acma-ve-kayit-olma).
 3. Bir davet bağlantısıyla sunucuya katılın ya da kendi sunucunuzu kurun.
 4. Yazılı kanalda mesaj yazın, sesli kanala dokunarak konuşmaya başlayın.
 
@@ -55,7 +55,7 @@ Hoparlör simgesi taşıyan bir kanala dokunduğunuzda odaya girersiniz. Mikrofo
 
 ## Discord Ücretli mi?
 
-Discord'un temel özellikleri ücretsiz. Nitro aboneliği daha büyük dosya, daha yüksek yayın kalitesi ve özel emoji gibi ekstralar açıyor. Türkiye'deki satış siteleri Aralık 2026'da Nitro Basic için ayda 230 ile 250 TL, Nitro için 460 ile 500 TL arası fiyat gösteriyor. Fiyatlar sık değiştiği için satın almadan önce güncel tutarı kontrol edin.
+[Discord'un temel özellikleri](/#discord-apknin-one-cikan-ozellikleri) ücretsiz. Nitro aboneliği daha büyük dosya, daha yüksek yayın kalitesi ve özel emoji gibi ekstralar açıyor. Türkiye'deki satış siteleri Aralık 2026'da Nitro Basic için ayda 230 ile 250 TL, Nitro için 460 ile 500 TL arası fiyat gösteriyor. Fiyatlar sık değiştiği için satın almadan önce güncel tutarı kontrol edin.
 
 ![Discord Nitro Basic ve Nitro özelliklerinin karşılaştırması](/images/discord-nitro.webp)
 
@@ -67,9 +67,9 @@ Discord'un temel özellikleri ücretsiz. Nitro aboneliği daha büyük dosya, da
 
 ## Discord Güvenli mi?
 
-Discord'un kendisi güvenilir bir uygulama, asıl risk tanımadığınız kişilerden geliyor. Dolandırıcılar sahte Nitro hediyesi, QR kod ve şüpheli dosya gönderiyor. Tanımadığınız kişilerin bağlantılarına basmayın ve iki adımlı doğrulamayı açın. Çocuğunuz Discord kullanıyorsa Aile Merkezi özelliği hesabını sizinkine bağlar.
+Discord'un kendisi güvenilir bir uygulama, asıl risk tanımadığınız kişilerden geliyor. Dolandırıcılar sahte Nitro hediyesi, QR kod ve şüpheli dosya gönderiyor. Tanımadığınız kişilerin bağlantılarına basmayın ve [iki adımlı doğrulamayı açın](/discord-giris/#discord-hesap-guvenligi). Çocuğunuz Discord kullanıyorsa Aile Merkezi özelliği hesabını sizinkine bağlar.
 
-Discord sesli ve görüntülü görüşmeleri uçtan uca şifreliyor. Yazılı mesajlar aynı korumayı taşımıyor. Kimlik, kart ve şifre bilgilerinizi sohbete yazmayın.
+Discord [sesli ve görüntülü görüşmeleri uçtan uca şifreliyor](/#sesli-ve-goruntulu-sohbet). Yazılı mesajlar aynı korumayı taşımıyor. Kimlik, kart ve şifre bilgilerinizi sohbete yazmayın.
 
 ## Discord Alternatifleri ve Benzer Uygulamalar
 
@@ -88,4 +88,4 @@ Discord'u kullanmak için en az 13 yaşında olmanız gerekiyor. Bazı ülkeler 
 
 ### Discord ne kadar internet harcar?
 
-Sesli sohbet saatte yaklaşık 30 MB harcıyor, yani 1 GB ile 33 saat kadar konuşursunuz. Birebir görüntülü görüşme saatte 270 MB civarında veri kullanıyor. En çok veriyi ekran paylaşımı tüketiyor ve 720p yayında saatte 1,5 GB'a ulaşıyor.
+Sesli sohbet saatte yaklaşık 30 MB harcıyor, yani 1 GB ile 33 saat kadar konuşursunuz. Birebir görüntülü görüşme saatte 270 MB civarında veri kullanıyor. En çok veriyi [ekran paylaşımı](/#mobilde-ekran-paylasimi) tüketiyor ve 720p yayında saatte 1,5 GB'a ulaşıyor.

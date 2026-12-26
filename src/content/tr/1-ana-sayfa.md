@@ -40,7 +40,7 @@ Discord yazışmayı, sesli sohbeti, görüntülü görüşmeyi ve ekran paylaş
 
 Her topluluk kendi sunucusunda toplanıyor, kanallar da konuları birbirinden ayırıyor. Oyun ekibiniz için bir kanal, ders notları için başka bir kanal açabilirsiniz. Ücretsiz hesapla 100 sunucuya, Nitro ile 200 sunucuya katılırsınız.
 
-Bir sunucuya davet bağlantısıyla girersiniz. Telefonda kendi sunucunuzu kurmak için sunucu listesindeki artı simgesine dokunun, bir şablon seçin ve sunucunuza ad verin. Yazılı ve sesli kanalları sonradan telefonunuzdan da eklersiniz.
+Bir [sunucuya davet bağlantısıyla girersiniz](/discord-nedir/#sunucuya-katilma-ve-sunucu-kurma). Telefonda kendi sunucunuzu kurmak için sunucu listesindeki artı simgesine dokunun, bir şablon seçin ve sunucunuza ad verin. Yazılı ve sesli kanalları sonradan telefonunuzdan da eklersiniz.
 
 ![Discord mobil uygulamasında bir sunucunun yazılı ve sesli kanal listesi](/images/discord-sunucular-ve-kanallar.webp)
 
@@ -48,7 +48,7 @@ Bir sunucuya davet bağlantısıyla girersiniz. Telefonda kendi sunucunuzu kurma
 
 Sesli kanala dokunduğunuz anda odadakilerle konuşmaya başlarsınız, kimseyi aramanız gerekmez. Discord sesli ve görüntülü görüşmeleri uçtan uca şifreliyor. Yazılı mesajlar bu korumanın dışında kalıyor, bu yüzden şifre gibi hassas bilgileri sohbete yazmayın.
 
-Arkadaşlarınız sizi duymuyorsa telefon ayarlarında Discord için mikrofon iznini açın. Mikrofon simgesi kendi sesinizi, kulaklık simgesi gelen sesi kapatır. Sesli sohbet saatte yaklaşık 30 MB harcadığı için mobil veriyle de rahat konuşursunuz.
+Arkadaşlarınız sizi duymuyorsa telefon ayarlarında Discord için mikrofon iznini açın. Mikrofon simgesi kendi sesinizi, kulaklık simgesi gelen sesi kapatır. Sesli sohbet [saatte yaklaşık 30 MB](/discord-nedir/#discord-ne-kadar-internet-harcar) harcadığı için mobil veriyle de rahat konuşursunuz.
 
 ![Discord mobil uygulamasında iki kişilik sesli kanal](/images/discord-sesli-sohbet.webp)
 
@@ -81,7 +81,7 @@ Discord 359.24 hata düzeltmeleri ve performans iyileştirmeleri getiriyor. Disc
 
 ![Discord Android uygulama ayarlarında yeni etiketli bölümler](/images/discord-apk-son-surum.webp)
 
-Discord sık güncelleme alıyor. APK arşivleri yalnızca Aralık 2026'da 357.17, 358.15, 359.20 ve 359.24 kararlı sürümlerini listeledi. Bu hızda ilerleyen bir uygulamada aylar öncesinin dosyasını saklamak yerine güncel APK'yı kullanın. Yenilikleri herkesten önce denemek isterseniz [Discord Canary](/discord-canary/) sayfamıza bakın.
+Discord sık güncelleme alıyor. APK arşivleri yalnızca Aralık 2026'da 357.17, 358.15, 359.20 ve 359.24 [kararlı sürümlerini](/discord-canary/#stable-ptb-ve-canary-arasindaki-farklar) listeledi. Bu hızda ilerleyen bir uygulamada aylar öncesinin dosyasını saklamak yerine güncel APK'yı kullanın. Yenilikleri herkesten önce denemek isterseniz [Discord Canary](/discord-canary/) sayfamıza bakın.
 
 ## Discord APK Eski Sürümleri
 
@@ -91,7 +91,7 @@ Yeni sürüm telefonunuzda sorun çıkarırsa bir önceki kararlı sürüme dön
 
 ## Bilgisayar İçin Discord İndir: Windows, Mac ve Linux
 
-Bilgisayarlar APK dosyası çalıştırmaz, bu yüzden Discord'un masaüstü sürümü gerekir. Aşağıdaki düğmeler kurulum dosyasını doğrudan Discord'un kendi sunucusundan indirir ve her zaman en güncel sürümü verir. Discord 32 bit Windows'u ve Windows 7, 8, 8.1 sürümlerini artık desteklemiyor. Türkiye'deki erişim engeli discord.com adresini de kapsıyor, bu yüzden düğmeler bazı bağlantılarda çalışmayabilir.
+Bilgisayarlar APK dosyası çalıştırmaz, bu yüzden Discord'un masaüstü sürümü gerekir. Aşağıdaki düğmeler kurulum dosyasını doğrudan Discord'un kendi sunucusundan indirir ve her zaman en güncel sürümü verir. Discord 32 bit Windows'u ve Windows 7, 8, 8.1 sürümlerini artık desteklemiyor. [Türkiye'deki erişim engeli](/discord-acildi-mi/#discord-neden-yasaklandi-ne-zaman-kapandi) discord.com adresini de kapsıyor, bu yüzden düğmeler bazı bağlantılarda çalışmayabilir.
 
 ![Discord masaüstü uygulamasının ana ekranı](/images/discord-pc-indir.webp)
 
@@ -105,7 +105,7 @@ Bilgisayarlar APK dosyası çalıştırmaz, bu yüzden Discord'un masaüstü sü
 
 ## iPhone İçin Discord İndir
 
-iPhone APK dosyalarını açmaz, bu yüzden "Discord APK iOS" adıyla dolaşan dosyalara güvenmeyin. Discord iPhone sürümünü App Store üzerinden dağıtıyor ve iOS 16.0 veya üzerini istiyor. Erişim engelinin ardından uygulama Ekim 2024'te Türkiye App Store'undan kalktı.
+iPhone APK dosyalarını açmaz, bu yüzden "Discord APK iOS" adıyla dolaşan dosyalara güvenmeyin. Discord iPhone sürümünü App Store üzerinden dağıtıyor ve iOS 16.0 veya üzerini istiyor. Erişim engelinin ardından uygulama Ekim 2024'te [Türkiye App Store'undan kalktı](/discord-acildi-mi/#discord-play-storedan-kaldirildi-mi).
 
 ![iPhone üzerinde Discord profil ekranı](/images/discord-iphone.webp)
 
@@ -119,7 +119,7 @@ Kurmadan önce üç şeye bakın: paket adı, dosya boyutu ve izinler. Paket ad�
 
 ### Discord APK ücretsiz mi?
 
-Evet, Discord APK'yı ücretsiz indirir ve kullanırsınız. Mesajlaşma, sesli sohbet ve sunucular için ödeme yapmanız gerekmez. İsteyenler Nitro aboneliğiyle daha büyük dosya, HD yayın ve özel emoji gibi ekstralar alır.
+Evet, Discord APK'yı ücretsiz indirir ve kullanırsınız. Mesajlaşma, sesli sohbet ve sunucular için ödeme yapmanız gerekmez. İsteyenler [Nitro aboneliğiyle](/discord-nedir/#discord-ucretli-mi) daha büyük dosya, HD yayın ve özel emoji gibi ekstralar alır.
 
 ### DC indir ne demek?
 

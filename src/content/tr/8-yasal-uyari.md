@@ -14,4 +14,4 @@ Discord adı, logosu, uygulaması ve ekran görüntülerindeki arayüz Discord I
 
 ## Bilgilerin Doğruluğu
 
-Bilgileri düzenli olarak kontrol ediyoruz, ancak sürümler ve erişim kuralları hızlı değişebilir. Bir dosyayı kurmadan önce paket adını ve boyutunu kendiniz de kontrol edin. Bu sayfalardaki bilgiler hukuki danışmanlık yerine geçmez.
+Bilgileri düzenli olarak kontrol ediyoruz, ancak sürümler ve erişim kuralları hızlı değişebilir. Bir dosyayı kurmadan önce [paket adını ve boyutunu kendiniz de kontrol edin](/#discord-apk-guvenli-mi). Bu sayfalardaki bilgiler hukuki danışmanlık yerine geçmez.
