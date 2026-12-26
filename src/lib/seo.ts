@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_URL } from '../config';
 import { plain } from './article';
-import { PAGES } from './pages';
+import { PAGES, TEXTS_UPDATED } from './pages';
 import type { SitePage } from './data';
 
 export const abs = (path: string) => new URL(path, SITE_URL).href;
@@ -17,7 +17,7 @@ export function jsonLd(page: SitePage) {
 
   const graph: object[] = [
     {
-      '@type': 'WebPage', '@id': pageId, url: abs(url), name: title, description: meta, inLanguage: lang,
+      '@type': 'WebPage', '@id': pageId, url: abs(url), name: title, description: meta, inLanguage: lang, dateModified: TEXTS_UPDATED,
       ...(isHome ? { isPartOf: { '@id': siteId } } : {}),
       breadcrumb: { '@id': abs(url) + '#breadcrumb' },
     },

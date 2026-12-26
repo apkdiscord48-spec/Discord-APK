@@ -7,6 +7,9 @@ export type ArticleKey = 'home' | 'login' | 'about' | 'status' | 'canary';
 export type InfoKey = 'about-us' | 'privacy' | 'disclaimer';
 export type PageKey = ArticleKey | InfoKey;
 
+/** Day of the last real change to the page texts. Search engines read it, so change it only together with the texts. */
+export const TEXTS_UPDATED = '2026-12-26';
+
 export interface PageInfo<K extends PageKey = PageKey> {
   key: K;
   tr: string;
