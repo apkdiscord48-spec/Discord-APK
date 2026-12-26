@@ -1,0 +1,17 @@
+---
+/** One static page serves both languages, so it shows both texts. */
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import { UI } from '../i18n/ui';
+const { tr, en } = UI;
+---
+<Base lang="tr" title={`${tr.notFoundTitle} / ${en.notFoundTitle}`} description={tr.notFoundText} alt="/en/">
+  <section class="notfound">
+    <Mascot />
+    <h1><span>{tr.notFoundTitle}</span>{' '}<span lang="en">{en.notFoundTitle}</span></h1>
+    <div class="notfound-cols">
+      <div><p>{tr.notFoundText}</p><a class="btn" href="/">{tr.notFoundButton}</a></div>
+      <div lang="en"><p>{en.notFoundText}</p><a class="btn" href="/en/">{en.notFoundButton}</a></div>
+    </div>
+  </section>
+</Base>

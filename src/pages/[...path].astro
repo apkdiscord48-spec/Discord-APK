@@ -1,0 +1,42 @@
+---
+/** All content pages. Address, text and metadata come from the .md files. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ArticleSection from '../components/ArticleSection.astro';
+import GameCard from '../components/GameCard.astro';
+import Quiz from '../components/Quiz.astro';
+import { isInfo } from '../lib/pages';
+import { CONTACT_EMAIL } from '../config';
+import Contact from '../components/Contact.astro';
+import { loadPages, type SitePage } from '../lib/data';
+import { jsonLd } from '../lib/seo';
+import type { Block } from '../lib/article';
+
+export async function getStaticPaths() {
+  return (await loadPages()).map((page) => ({
+    params: { path: page.url.replace(/^\/|\/$/g, '') || undefined },
+    props: { page },
+  }));
+}
+interface Props { page: SitePage }
+const { page } = Astro.props;
+const { lang, info, article } = page;
+const { hero, sections } = article;
+/** The section that shows a certain picture, whatever its heading says. */
+const sectionWith = (image: string) => sections.find((s) => s.groups.some((g) => g.blocks.some((b: Block) => b.type === 'img' && b.src.includes(image))))!.id;
+const devices = info.key === 'home' ? { computer: sectionWith('discord-pc-indir'), iphone: sectionWith('discord-iphone') } : undefined;
+const download = info.key === 'home' && hero.button ? { label: hero.button, href: info.button! } : undefined;
+---
+<Base lang={lang} title={page.title} description={page.meta} pageKey={info.key} url={page.url} alt={page.alt} sections={sections} schema={jsonLd(page)}>
+  <Hero hero={hero} buttonUrl={info.button} lang={lang} pageKey={info.key} devices={devices} />
+  <article class="article">
+    {sections.map((s, i) => (
+      <>
+        {s.isFaq && info.key === 'home' && <GameCard lang={lang} />}
+        {s.isFaq && info.key === 'about' && <Quiz lang={lang} />}
+        <ArticleSection section={s} index={i} lang={lang} pageKey={info.key} download={download} />
+      </>
+    ))}
+  </article>
+  {CONTACT_EMAIL && isInfo(info.key) && <div class="info-contact"><Contact lang={lang} /></div>}
+</Base>
