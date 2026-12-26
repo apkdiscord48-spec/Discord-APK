@@ -49,6 +49,7 @@ const client = { lang, page: pageKey ?? '404', t };
     <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />
     {url ? (
       <>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <link rel="canonical" href={abs(url)} />
         <link rel="alternate" hreflang="tr" href={abs(trUrl!)} />
         <link rel="alternate" hreflang="en" href={abs(enUrl!)} />
