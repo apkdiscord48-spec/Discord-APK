@@ -8,7 +8,7 @@ import '../styles/hero-downloads.css';
 import '../styles/split-scroll.css';
 import fontLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import fontLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
-import { SITE_NAME } from '../config';
+import { GOOGLE_VERIFICATION, SITE_NAME } from '../config';
 import { UI } from '../i18n/ui';
 import { abs } from '../lib/seo';
 import type { Lang, PageKey } from '../lib/pages';
@@ -46,6 +46,7 @@ const client = { lang, page: pageKey ?? '404', t };
     <script is:inline>document.documentElement.className = 'js';</script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />
     {url ? (
       <>
         <link rel="canonical" href={abs(url)} />
