@@ -86,17 +86,18 @@ const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** Web addresses, the package name and Windows folders that get a code-style chip. */
 const ADDRESS = /(?:https:\/\/)?(?:[a-z]+\.)?(?:discord\.com|discordapp\.com|discordstatus\.com|discord\.gg)(?:\/[a-z]+)*\/?|com\.discord\b|%[a-z]+%/g;
 
-/** Links, bold text and address chips. */
+/** Links, bold text, address chips and `commands`. */
 export function inline(text: string): string {
   return escapeHtml(text)
-    .split(/(\[[^\]]+\]\([^)]+\))/)
+    .split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`)/)
     .map((part) => {
       const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (link) return `<a href="${link[2]}">${link[1]}</a>`;
+      if (/^`.+`$/.test(part)) return `<code>${part.slice(1, -1)}</code>`;
       return part.replace(ADDRESS, '<code>$&</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     })
     .join('');
 }
 
 /** Same text without any Markdown, for structured data. */
-export const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+export const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '');

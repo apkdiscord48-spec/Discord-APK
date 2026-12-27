@@ -2,7 +2,7 @@
  * Look of the hero facts per page: which facts become the three highlight cards, in which order
  * the others follow, and their icons. Labels and values themselves always come from the .md files.
  */
-import type { ArticleKey } from './pages';
+import type { ArticleKey, PlatformKey } from './pages';
 
 /** Line icons drawn for the facts, on a 24 x 24 grid. */
 export const FACT_ICONS = {
@@ -58,7 +58,7 @@ interface Row {
   wide?: 'always' | 'phone';
 }
 
-export const FACT_LOOK: Record<ArticleKey, { stats: Stat[]; rows: Row[] }> = {
+export const FACT_LOOK: Record<ArticleKey | PlatformKey, { stats: Stat[]; rows: Row[] }> = {
   home: {
     stats: [
       { row: 0, icon: 'tag', tone: 'brand', big: /^[\d.]+/, dot: 'live' },
@@ -107,6 +107,36 @@ export const FACT_LOOK: Record<ArticleKey, { stats: Stat[]; rows: Row[] }> = {
     rows: [
       { row: 3, icon: 'link', copy: true, wide: 'phone' }, { row: 4, icon: 'link', copy: true, wide: 'phone' },
       { row: 2, icon: 'devices' }, { row: 7, icon: 'person' }, { row: 5, icon: 'android', wide: 'always' },
+    ],
+  },
+  windows: {
+    stats: [
+      { row: 0, icon: 'devices', tone: 'blue', word: true }, { row: 1, icon: 'code', tone: 'brand', word: true },
+      { row: 2, icon: 'box', tone: 'green', big: /\d+ MB/ },
+    ],
+    rows: [
+      { row: 3, icon: 'package', copy: true, wide: 'phone' }, { row: 4, icon: 'rocket' }, { row: 5, icon: 'chat' },
+      { row: 6, icon: 'price' }, { row: 7, icon: 'person' },
+    ],
+  },
+  mac: {
+    stats: [
+      { row: 0, icon: 'devices', tone: 'brand', word: true }, { row: 1, icon: 'code', tone: 'pink', word: true },
+      { row: 2, icon: 'box', tone: 'green', big: /\d+ MB/ },
+    ],
+    rows: [
+      { row: 3, icon: 'package', copy: true, wide: 'phone' }, { row: 4, icon: 'rocket' }, { row: 5, icon: 'chat' },
+      { row: 6, icon: 'price' }, { row: 7, icon: 'person' },
+    ],
+  },
+  linux: {
+    stats: [
+      { row: 0, icon: 'box', tone: 'green', big: /^\d/ }, { row: 1, icon: 'code', tone: 'blue', word: true },
+      { row: 2, icon: 'rocket', tone: 'amber', word: true },
+    ],
+    rows: [
+      { row: 3, icon: 'package', wide: 'always' }, { row: 4, icon: 'devices' }, { row: 5, icon: 'download' },
+      { row: 6, icon: 'price' }, { row: 7, icon: 'person' },
     ],
   },
 };

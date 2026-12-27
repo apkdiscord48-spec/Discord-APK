@@ -1,9 +1,11 @@
 import { SITE_NAME, SITE_URL } from '../config';
 import { plain } from './article';
-import { PAGES, TEXTS_UPDATED } from './pages';
+import { PAGES, platformOf, TEXTS_UPDATED, type PlatformKey } from './pages';
 import type { SitePage } from './data';
 
 export const abs = (path: string) => new URL(path, SITE_URL).href;
+
+const SYSTEMS: Record<PlatformKey, string> = { windows: 'Windows 10, Windows 11', mac: 'macOS 13', linux: 'Linux' };
 
 /** Structured data for one page, as a single JSON-LD graph. */
 export function jsonLd(page: SitePage) {
@@ -17,7 +19,7 @@ export function jsonLd(page: SitePage) {
 
   const graph: object[] = [
     {
-      '@type': 'WebPage', '@id': pageId, url: abs(url), name: title, description: meta, inLanguage: lang, dateModified: TEXTS_UPDATED,
+      '@type': 'WebPage', '@id': pageId, url: abs(url), name: title, description: meta, inLanguage: lang, dateModified: info.updated ?? TEXTS_UPDATED,
       ...(isHome ? { isPartOf: { '@id': siteId } } : {}),
       breadcrumb: { '@id': abs(url) + '#breadcrumb' },
     },
@@ -39,6 +41,16 @@ export function jsonLd(page: SitePage) {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
     );
+  }
+
+  const platform = platformOf(info.key);
+  if (platform) {
+    graph.push({
+      '@type': 'SoftwareApplication', name: 'Discord', operatingSystem: SYSTEMS[platform], downloadUrl: info.button,
+      applicationCategory: 'CommunicationApplication',
+      author: { '@type': 'Organization', name: 'Discord Inc.' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    });
   }
 
   const faq = article.sections.find((s) => s.isFaq);
