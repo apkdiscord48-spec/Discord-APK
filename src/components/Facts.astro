@@ -3,8 +3,8 @@
 import FactIcon from './FactIcon.astro';
 import { UI } from '../i18n/ui';
 import { FACT_ICONS, FACT_LOOK, ROW_COLOURS } from '../lib/facts';
-import type { Lang, ArticleKey } from '../lib/pages';
-interface Props { facts: [string, string][]; lang: Lang; pageKey: ArticleKey }
+import type { Lang, ArticleKey, PlatformKey } from '../lib/pages';
+interface Props { facts: [string, string][]; lang: Lang; pageKey: ArticleKey | PlatformKey }
 const { facts, lang, pageKey } = Astro.props;
 const t = UI[lang];
 const look = FACT_LOOK[pageKey];

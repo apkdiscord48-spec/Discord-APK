@@ -2,17 +2,18 @@
 /** Discord's own installers for computers. src/scripts/device.ts shows the badge on the visitor's system. */
 import LineIcon from './LineIcon.astro';
 import { APP, ARROW, DESKTOP, DEVICE_ICONS, DEVICE_WORDS, type Channel } from '../lib/downloads';
-import { EXTERNAL, type Lang } from '../lib/pages';
-interface Props { lang: Lang; channel?: Channel }
-const { lang, channel = 'stable' } = Astro.props;
+import { EXTERNAL, PLATFORM_PAGES, type Lang, type PlatformKey } from '../lib/pages';
+interface Props { lang: Lang; channel?: Channel; /** Guide pages show the card of their own system. */ only?: PlatformKey }
+const { lang, channel = 'stable', only } = Astro.props;
 // Only the home pages use headings here.
-const Card = channel === 'stable' ? 'section' : 'div';
+const isHome = channel === 'stable' && !only;
+const Card = isHome ? 'section' : 'div';
 ---
 <div class="dd">
-  {DESKTOP.map((s) => {
+  {DESKTOP.filter((s) => !only || s.os === only).map((s) => {
     const title = s.title(APP[channel])[lang];
     return (
-      <Card class="dd-card" data-os={s.os}><div class="dd-head"><span class="dd-icon" aria-hidden="true"><LineIcon path={DEVICE_ICONS[s.os]} /></span><div>{channel === 'stable' ? <h3>{title}</h3> : <p class="dd-title">{title}</p>}<p class="dd-need">{s.need[lang]}</p></div><span class="dd-you" hidden>{DEVICE_WORDS[lang].yours}</span></div><ul class="dd-links">{s.files.map((f) => <li><a href={f.url(channel)} {...EXTERNAL}><span><b>{f.name}</b><small>{f.hint[lang]}</small></span><span class="dd-arrow" aria-hidden="true"><LineIcon path={ARROW} /></span></a></li>)}</ul></Card>
+      <Card class="dd-card" data-os={s.os}><div class="dd-head"><span class="dd-icon" aria-hidden="true"><LineIcon path={DEVICE_ICONS[s.os]} /></span><div>{isHome ? <h3>{title}</h3> : <p class="dd-title">{title}</p>}<p class="dd-need">{((only && s.needNow) || s.need)[lang]}</p></div><span class="dd-you" hidden>{DEVICE_WORDS[lang].yours}</span></div><ul class="dd-links">{s.files.map((f) => <li><a href={f.url(channel)} {...EXTERNAL}><span><b>{f.name}</b><small>{f.hint[lang]}</small></span><span class="dd-arrow" aria-hidden="true"><LineIcon path={ARROW} /></span></a></li>)}</ul>{isHome && <a class="dd-guide" href={PLATFORM_PAGES.find((p) => p.key === s.os)![lang]}>{s.guide[lang]}</a>}</Card>
     );
   })}
 </div>

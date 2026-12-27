@@ -8,7 +8,7 @@ import Soundboard from './Soundboard.astro';
 import { imageInfo } from '../lib/images';
 import type { Block, Section } from '../lib/article';
 import type { Channel } from '../lib/downloads';
-import { isInfo, type Lang, type PageKey } from '../lib/pages';
+import { isInfo, platformOf, type Lang, type PageKey } from '../lib/pages';
 interface Props {
   section: Section; index: number; lang: Lang; pageKey: PageKey;
   /** Home page only: the download button, repeated after the install steps. */
@@ -29,11 +29,13 @@ const TEST_VERSIONS: Record<string, Channel> = {
   'discord-canary-nasil-indirilir': 'canary', 'how-to-download-discord-canary': 'canary',
   'discord-ptb-indir': 'ptb', 'discord-ptb-download': 'ptb',
 };
+/** Guide pages: their own card, after the first paragraph. */
+const platform = index === 0 ? platformOf(pageKey) : undefined;
 const channel = pageKey === 'canary' ? TEST_VERSIONS[section.id] : pageKey === 'home' ? 'stable' : undefined;
 /** Where the download cards stand: before the desktop screenshot at home, after the first paragraph on the Canary page. */
 const cardsAt = (blocks: Block[], group: number) => {
   if (channel === 'stable') return blocks.findIndex((b) => b.type === 'img' && b.src.includes('discord-pc-indir'));
-  return channel && group === 0 ? 1 : -1;
+  return (channel || platform) && group === 0 ? 1 : -1;
 };
 const hasVoiceImage = (blocks: Block[]) => pageKey === 'home' && blocks.some((b) => b.type === 'img' && b.src.includes('discord-sesli-sohbet'));
 ---
@@ -54,7 +56,7 @@ const hasVoiceImage = (blocks: Block[]) => pageKey === 'home' && blocks.some((b)
           <>
             {g.h3 && <h3>{g.h3.text}</h3>}
             <Blocks blocks={cards < 0 ? before : before.slice(0, cards)} />
-            {cards >= 0 && <><DesktopDownloads lang={lang} channel={channel} /><Blocks blocks={before.slice(cards)} /></>}
+            {cards >= 0 && <><DesktopDownloads lang={lang} channel={channel} only={platform} /><Blocks blocks={before.slice(cards)} /></>}
           </>
         )}
         {isInstall && <div class="again"><DownloadButton label={download.label} href={download.href} lang={lang} /></div>}
