@@ -6,7 +6,7 @@ alt: "/en/privacy/"
 ---
 # Gizlilik Politikası
 
-Bu sitede üyelik, yorum veya giriş formu yok. Adınızı, e-posta adresinizi veya Discord bilgilerinizi istemiyor ve toplamıyoruz. Son güncelleme: 26 Aralık 2026.
+Bu sitede üyelik, yorum veya giriş formu yok. Adınızı, e-posta adresinizi veya Discord bilgilerinizi istemiyor ve toplamıyoruz. Son güncelleme: 27 Aralık 2026.
 
 ## Tarayıcınızda Neleri Saklıyoruz?
 
@@ -14,7 +14,7 @@ Oyun rekorunuz, seviyeniz, tepkileriniz ve maskot tercihiniz yalnızca kendi tar
 
 ## Çerez ve Analiz
 
-Site şu anda çerez, reklam veya analiz aracı kullanmıyor. Bu durum değişirse önce bu sayfayı güncelleriz.
+Ziyaret istatistikleri için Google Etiket Yöneticisi ve Google Analytics 4 kullanıyoruz. Bu araçlar açtığınız sayfaları, tıkladığınız bağlantıları ve indirmeleri, cihaz ve tarayıcı türünüzü, yaklaşık konumunuzu Google'a iletir ve tarayıcınıza çerez kaydeder. Sitede reklam yok. Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz, site onlarsız da çalışır.
 
 ## Barındırma ve Dış Bağlantılar
 
