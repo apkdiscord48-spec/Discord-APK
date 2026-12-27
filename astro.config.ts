@@ -27,7 +27,7 @@ export default defineConfig({
             { lang: 'x-default', url: abs(page.tr) },
           ];
         }
-        item.lastmod = TEXTS_UPDATED;
+        item.lastmod = page?.updated ?? TEXTS_UPDATED;
         return item;
       },
     }),
