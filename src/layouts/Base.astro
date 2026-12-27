@@ -8,7 +8,7 @@ import '../styles/hero-downloads.css';
 import '../styles/split-scroll.css';
 import fontLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import fontLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
-import { GOOGLE_VERIFICATION, SITE_NAME } from '../config';
+import { GOOGLE_VERIFICATION, GTM_ID, SITE_NAME } from '../config';
 import { UI } from '../i18n/ui';
 import { abs } from '../lib/seo';
 import type { Lang, PageKey } from '../lib/pages';
@@ -44,6 +44,16 @@ const client = { lang, page: pageKey ?? '404', t };
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.className = 'js';</script>
+    {GTM_ID && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+      </>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />
