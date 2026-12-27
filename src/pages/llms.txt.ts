@@ -1,6 +1,6 @@
 import { SITE_NAME } from '../config';
 import { loadPages } from '../lib/data';
-import { INFO_PAGES, PAGES, type Lang, type PageInfo } from '../lib/pages';
+import { INFO_PAGES, PAGES, PLATFORM_PAGES, type Lang, type PageInfo } from '../lib/pages';
 import { abs } from '../lib/seo';
 
 /** A short map of the site for AI assistants (llmstxt.org), built from the page descriptions. */
@@ -18,11 +18,11 @@ The site is in Turkish (default) and English. Both languages cover the same topi
 
 ## English
 
-${list('en', PAGES)}
+${list('en', [...PAGES, ...PLATFORM_PAGES])}
 
 ## Türkçe
 
-${list('tr', PAGES)}
+${list('tr', [...PAGES, ...PLATFORM_PAGES])}
 
 ## Optional
 
