@@ -6,7 +6,7 @@ alt: "/gizlilik/"
 ---
 # Privacy Policy
 
-This site has no accounts, comments or login forms. We don't ask for or collect your name, email address or Discord details. Last updated: December 26, 2026.
+This site has no accounts, comments or login forms. We don't ask for or collect your name, email address or Discord details. Last updated: December 27, 2026.
 
 ## What We Store in Your Browser
 
@@ -14,7 +14,7 @@ Your best game score, level, reactions and mascot setting stay in your own brows
 
 ## Cookies and Analytics
 
-The site currently uses no cookies, ads or analytics tools. If that changes, we will update this page first.
+We use Google Tag Manager and Google Analytics 4 for visit statistics. These tools send Google the pages you open, the links and downloads you click, your device and browser type and your approximate location, and they save cookies in your browser. The site shows no ads. You can delete or block cookies in your browser settings, and the site works without them.
 
 ## Hosting and External Links
 
