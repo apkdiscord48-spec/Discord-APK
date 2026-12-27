@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 
 export interface Source { file: string; lang: 'tr' | 'en'; url: string; alt: string; title: string; meta: string; body: string; name: string }
 
-/** Reads the sixteen .md files on its own, without the site's parser. */
+/** Reads the twenty-two .md files on its own, without the site's parser. */
 export const sources: Source[] = (['tr', 'en'] as const).flatMap((lang) =>
   readdirSync(`src/content/${lang}`).sort().map((file) => {
     const raw = readFileSync(`src/content/${lang}/${file}`, 'utf8');
@@ -13,9 +13,11 @@ export const sources: Source[] = (['tr', 'en'] as const).flatMap((lang) =>
   }));
 
 /** H1, H2 and H3 of each file, counted by hand. */
-export const HEADINGS: Record<string, number> = { 'tr-1': 19, 'en-1': 18, 'tr-2': 22, 'en-2': 22, 'tr-3': 13, 'en-3': 13, 'tr-4': 16, 'en-4': 16, 'tr-5': 13, 'en-5': 13, 'tr-6': 4, 'en-6': 4, 'tr-7': 4, 'en-7': 4, 'tr-8': 3, 'en-8': 3 };
+export const HEADINGS: Record<string, number> = { 'tr-1': 19, 'en-1': 18, 'tr-2': 22, 'en-2': 22, 'tr-3': 13, 'en-3': 13, 'tr-4': 16, 'en-4': 16, 'tr-5': 13, 'en-5': 13, 'tr-6': 4, 'en-6': 4, 'tr-7': 4, 'en-7': 4, 'tr-8': 3, 'en-8': 3, 'tr-w': 28, 'en-w': 28, 'tr-m': 23, 'en-m': 23, 'tr-l': 22, 'en-l': 22 };
 /** About, privacy and disclaimer: text only. */
 export const isInfo = (s: Source) => /^[678]/.test(s.file);
+/** Windows, Mac and Linux guides. */
+export const isGuide = (s: Source) => /^[wml]/.test(s.file);
 export const homes = sources.filter((s) => s.file[0] === '1');
 export const abouts = sources.filter((s) => s.file[0] === '3');
 
@@ -32,16 +34,18 @@ export function mdText(body: string) {
     if (/^\|[-| ]+\|$/.test(line) || /^!\[/.test(line)) return '';
     if (line.startsWith('|')) return /^# /m.test(body) && all.slice(0, i).join('\n').length < hero ? '' : line.replace(/\|/g, ' ');
     return line.replace(/^#{1,3} |^> |^- |^\d+\. /, '').replace(/^\[\[BUTTON: (.*)\]\]$/, '$1')
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '');
   }).join(' ');
 }
 
 /** Collects console messages, page errors, failed and foreign requests. */
 export function watch(page: Page) {
   const problems: string[] = [];
-  page.on('console', (m) => problems.push(`console ${m.type()}: ${m.text()}`));
+  // The tests never reach Google (see playwright.config.ts), so only its failed request is expected.
+  const google = 'https://www.googletagmanager.com/gtm.js?id=GTM-T9T8DV6T';
+  page.on('console', (m) => m.location().url !== google && problems.push(`console ${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`error: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
-  page.on('request', (r) => { if (!/^(http:\/\/localhost:4321|data:|blob:)/.test(r.url())) problems.push(`foreign request ${r.url()}`); });
+  page.on('request', (r) => { if (r.url() !== google && !/^(http:\/\/localhost:4321|data:|blob:)/.test(r.url())) problems.push(`foreign request ${r.url()}`); });
   return problems;
 }

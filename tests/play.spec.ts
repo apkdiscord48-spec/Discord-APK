@@ -126,7 +126,7 @@ for (const home of homes) {
       await page.keyboard.press('ControlOrMeta+k');
       const box = page.locator('dialog.switcher');
       await expect(box).toContainText(t.switcherTitle);
-      await expect(box.locator('li')).toHaveCount(5);
+      await expect(box.locator('li')).toHaveCount(8);
       await box.locator('input').fill('zzzz');
       await expect(box.getByText(t.noResult)).toBeVisible();
       await box.locator('input').fill('canary');
@@ -302,6 +302,8 @@ for (const home of homes) {
 
 test('facts: copy buttons, light and hover', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Opens every page and waits for each copy button to reset.
+  test.setTimeout(90_000);
   let copied = 0;
   for (const s of sources) {
     await page.goto(s.url);
@@ -316,7 +318,7 @@ test('facts: copy buttons, light and hover', async ({ page, context }) => {
       await expect(b).toHaveAttribute('aria-label', `${t.copy}: ${value}`, { timeout: 3000 });
     }
   }
-  expect(copied).toBe(8);
+  expect(copied).toBe(12);
   await page.goto('/');
   const card = page.locator('.hf-stat').first();
   await page.waitForTimeout(700);

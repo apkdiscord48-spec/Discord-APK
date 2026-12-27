@@ -2,13 +2,16 @@
 import { expect, test } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { factRows, HEADINGS, isInfo, mdText, sources, squash, watch } from './helpers';
+import { factRows, HEADINGS, isGuide, isInfo, mdText, sources, squash, watch } from './helpers';
 import { UI } from '../src/i18n/ui';
-import { ALL_PAGES, INFO_PAGES } from '../src/lib/pages';
+import { ALL_PAGES, INFO_PAGES, PLATFORM_PAGES } from '../src/lib/pages';
 
 const SITE = 'https://discordapk.app';
 const BUTTONS: Record<string, string | undefined> = {
   1: 'https://github.com/apkdiscord48-spec/Discord-APK/releases/download/359.24/discord-359.24.xapk', 2: 'https://discord.com/login', 5: 'https://discord.com/download',
+  w: 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64',
+  m: 'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=osx&arch=arm64',
+  l: 'https://discord.com/api/download?platform=linux&format=deb',
 };
 
 /** The official installers, in page order. They always lead to the newest version. */
@@ -27,6 +30,8 @@ const INSTALLERS: Record<string, string[]> = {
   ]),
   5: [...installers('canary', four('canary')), ...installers('ptb', four('ptb'))],
 };
+// Each guide shows only the files of its own system.
+Object.assign(INSTALLERS, { w: INSTALLERS[1]!.slice(0, 2), m: INSTALLERS[1]!.slice(2, 4), l: INSTALLERS[1]!.slice(4) });
 const CARD_SECTIONS = { tr: ['Discord Canary Nasıl İndirilir?', 'Discord PTB İndir'], en: ['How to Download Discord Canary', 'Discord PTB Download'] };
 const CARDS = { tr: ['Windows için Discord', 'Mac için Discord', 'Linux için Discord'], en: ['Discord for Windows', 'Discord for Mac', 'Discord for Linux'] };
 
@@ -119,8 +124,9 @@ for (const s of sources) {
       const inText = [...s.body.matchAll(/(?<!!)\[[^\]]+\]\((\/[^)]*)\)/g)].map((m) => m[1]);
       expect(await page.locator('.block a:not(.btn)').evaluateAll((n) => n.filter((a) => !a.closest('.dd')).map((a) => a.getAttribute('href')))).toEqual(inText);
 
-      expect(await page.locator('.dd a').evaluateAll((n) => n.map((a) => a.getAttribute('href')))).toEqual(INSTALLERS[no] ?? []);
+      expect(await page.locator('.dd-links a').evaluateAll((n) => n.map((a) => a.getAttribute('href')))).toEqual(INSTALLERS[no] ?? []);
       expect(await page.locator('.hero-devices a').count()).toBe(no === '1' ? 4 : 0);
+      expect(await page.locator('.dd-guide').evaluateAll((n) => n.map((a) => a.getAttribute('href')))).toEqual(no === '1' ? PLATFORM_PAGES.map((p) => p[s.lang]) : []);
       if (no === '1') {
         const order = await page.locator('.dd').evaluate((n) => [n.previousElementSibling!.tagName, n.nextElementSibling!.querySelector('img')!.getAttribute('src'), n.nextElementSibling!.nextElementSibling!.className]);
         expect(order).toEqual(['P', '/images/discord-pc-indir.webp', 'table-wrap']);
@@ -133,6 +139,14 @@ for (const s of sources) {
         }));
         expect(places).toEqual(CARD_SECTIONS[s.lang].map((h) => [h, true]));
       }
+
+      if (isGuide(s)) {
+        expect(await page.locator('.dd').evaluate((d) => [d.closest('.block')!.getAttribute('data-section'), d.previousElementSibling === d.closest('.block')!.querySelector('p')])).toEqual(['0', true]);
+        await expect(page.locator('.dd-card')).toHaveCount(1);
+      }
+      // The guides are not in the menus.
+      const guides = PLATFORM_PAGES.map((p) => p[s.lang]);
+      expect(await page.locator('.header .topnav a, .rail a, .bottombar a, .sheet a, .footer a').evaluateAll((n, g) => n.filter((a) => g.includes(a.getAttribute('href')!)).length, guides)).toBe(0);
 
       // The three text pages are in the footer and nowhere else.
       const info = INFO_PAGES.map((p) => p[s.lang]);
@@ -173,7 +187,7 @@ for (const s of sources) {
       const types = graph.map((g) => g['@type']);
       expect(types).toEqual(no === '1'
         ? ['WebPage', 'BreadcrumbList', 'Organization', 'WebSite', 'SoftwareApplication', 'FAQPage']
-        : isInfo(s) ? ['WebPage', 'BreadcrumbList'] : ['WebPage', 'BreadcrumbList', 'FAQPage']);
+        : isInfo(s) ? ['WebPage', 'BreadcrumbList'] : isGuide(s) ? ['WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'FAQPage']);
       expect(JSON.stringify(graph)).not.toMatch(/aggregateRating|"review"/i);
       if (isInfo(s)) return;
       const faqMd = s.body.split(/^## (?:Sıkça Sorulan Sorular|FAQs)$/m)[1]!;
@@ -207,8 +221,8 @@ test('build output: pages, sitemap, robots, 404 and forbidden names', async ({ p
   expect(readFileSync('dist/hakkimizda/index.html', 'utf8').replaceAll('Hakkımızda: Discord APK Rehberi Nasıl Hazırlanıyor?', '')).not.toMatch(/APK Rehberi/i);
   expect(execSync('grep -rliaE "lorem ipsum|localhost|127\\.0\\.0\\.1|TODO|FIXME" dist --include="*.html" --include="*.json" --include="*.xml" --include="*.txt" || true').toString()).toBe('');
   expect(execSync('find dist -name "*.xapk" -o -name "*.exe" -o -name "*.dmg" -o -name "*.deb" -o -name "*.rpm"').toString()).toBe('');
-  expect(new Set(sources.map((s) => s.title)).size).toBe(16);
-  expect(new Set(sources.map((s) => s.meta)).size).toBe(16);
+  expect(new Set(sources.map((s) => s.title)).size).toBe(22);
+  expect(new Set(sources.map((s) => s.meta)).size).toBe(22);
   // Every target of the quick switcher exists.
   for (const lang of ['tr', 'en']) for (const { u } of JSON.parse(readFileSync(`dist/data/${lang}.json`, 'utf8')) as { u: string }[]) {
     const [path, id] = u.split('#');
@@ -221,10 +235,14 @@ test('build output: pages, sitemap, robots, 404 and forbidden names', async ({ p
   expect(readFileSync('dist/robots.txt', 'utf8')).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
   const map = readFileSync('dist/sitemap-0.xml', 'utf8');
   expect([...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort()).toEqual(sources.map((s) => SITE + s.url).sort());
-  expect((map.match(/hreflang="tr"/g) ?? []).length).toBe(16);
-  expect((map.match(/hreflang="en"/g) ?? []).length).toBe(16);
-  expect((map.match(/hreflang="x-default"/g) ?? []).length).toBe(16);
-  expect((map.match(/<lastmod>2026-12-26/g) ?? []).length).toBe(16);
+  expect((map.match(/hreflang="tr"/g) ?? []).length).toBe(22);
+  expect((map.match(/hreflang="en"/g) ?? []).length).toBe(22);
+  expect((map.match(/hreflang="x-default"/g) ?? []).length).toBe(22);
+  // Unchanged pages keep their date. The six guides and the two privacy pages are newer.
+  expect((map.match(/<lastmod>2026-12-26/g) ?? []).length).toBe(14);
+  expect((map.match(/<lastmod>2026-12-27/g) ?? []).length).toBe(8);
+  // Google Tag Manager is on every page once, the 404 page included.
+  for (const f of files) expect(readFileSync(f, 'utf8').split('googletagmanager.com/gtm.js?id=GTM-T9T8DV6T').length, f).toBe(2);
   expect(readFileSync('dist/_redirects', 'utf8')).toContain('/sitemap.xml /sitemap-index.xml 301');
   // Every page is in llms.txt with its description, and every article gets links from at least two others.
   const llms = readFileSync('dist/llms.txt', 'utf8');

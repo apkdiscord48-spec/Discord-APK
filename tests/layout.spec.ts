@@ -47,7 +47,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
         const r = document.querySelector(q)?.getBoundingClientRect();
         return r ? [{ q, top: r.top, bottom: r.bottom }] : [];
       }));
-      expect(parts.length, s.url).toBe({ 1: 8, 2: 6, 3: 4, 4: 5, 5: 6 }[s.file[0]!] ?? 2);
+      expect(parts.length, s.url).toBe({ 1: 8, 2: 6, 3: 4, 4: 5, 5: 6, w: 6, m: 6, l: 6 }[s.file[0]!] ?? 2);
       // Between 700 and 1099 px the device links may stand beside the button.
       parts.forEach((p, i) => i && expect.soft(p.top, `${s.url} ${parts[i - 1]!.q} before ${p.q}`).toBeGreaterThanOrEqual(p.q === '.hero-devices' && width >= 700 ? parts[i - 1]!.top : parts[i - 1]!.bottom));
       // Same order in the HTML, for keyboards and screen readers.
@@ -57,6 +57,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
 }
 
 test('logo stands left of the heading, centred', async ({ page }) => {
+  test.setTimeout(90_000); // Opens every page.
   for (const width of [320, 360, 390, 768, 1366, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     for (const s of sources) {
