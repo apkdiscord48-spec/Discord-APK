@@ -19,6 +19,7 @@ import ChannelPanel from '../components/ChannelPanel.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
+import DownloadAd from '../components/DownloadAd.astro';
 
 interface Props {
   lang: Lang;
@@ -107,6 +108,7 @@ const client = { lang, page: pageKey ?? '404', t };
       </div>
     </div>
     <BottomBar lang={lang} pageKey={pageKey} sections={sections} />
+    {pageKey === 'home' && <DownloadAd lang={lang} />}
     <div id="toasts" role="status" aria-live="polite"></div>
     <script is:inline type="application/json" id="client-data" set:html={JSON.stringify(client).replace(/</g, '\\u003c')} />
     <script>import '../scripts/main';</script>

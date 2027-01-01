@@ -4,6 +4,23 @@
 .ad-box { overflow: hidden; }
 .ad-banner .ad-box { height: 250px; }
 .ad-banner iframe { display: block; margin: 0 auto; }
+/* Small banner above the download button. The label says it is an ad, and the gap keeps fingers off it. */
+.ad-small { flex: 0 0 100%; text-align: left; }
+.ad-small .ad-label { margin-bottom: 3px; font-size: 12px; line-height: 14px; }
+.ad-small .ad-box { height: 50px; }
+.ad-small iframe { display: block; }
+@media (max-width: 699px) { .ad-small { text-align: center; } .ad-small iframe { margin: 0 auto; } }
+@media (max-width: 351px) { .ad-small { display: none; } }
+/* Label beside the banner, so the button stays on the first screen of laptops. */
+@media (min-width: 700px) {
+  .ad-small { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; }
+  .ad-small .ad-label { margin: 0; }
+  .ad-small .ad-box { flex: 0 0 320px; }
+}
+/* Panel after a download has started. */
+.dl-panel { width: min(372px, calc(100vw - 16px)); }
+.dl-hint { margin: 0 0 18px; font-size: 15px; line-height: 1.45; }
+@media (max-width: 380px) { .dl-panel .modal-body { padding: 16px 12px; } }
 /* Native banner: two by two on phones, four in a row on wide screens. Each picture is 4:3 with up to three lines of text. */
 .ad-native .ad-box { height: calc(75cqw + 137px); }
 .ad-native [class$='__stand'] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: auto !important; margin: 0 !important; padding: 0 !important; }

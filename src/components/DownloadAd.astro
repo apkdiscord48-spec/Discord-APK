@@ -1,0 +1,20 @@
+---
+/** Opens on the home pages after a download button has started the file: says so, and shows one labelled ad. The ad code loads only then. */
+import AdSlot from './AdSlot.astro';
+import Icon from './Icon.astro';
+import { ADS } from '../config';
+import { UI } from '../i18n/ui';
+import type { Lang } from '../lib/pages';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+{ADS && (
+  <dialog class="modal dl-panel" id="download-panel" aria-labelledby="download-panel-title" data-nosnippet>
+    <div class="modal-body">
+      <div class="modal-head"><p id="download-panel-title">{t.downloadStarted}</p><button type="button" class="round-btn" data-close><Icon name="close" size={20} /><span class="sr">{t.close}</span></button></div>
+      <p class="dl-hint">{t.downloadHint}</p>
+      <AdSlot lang={lang} />
+    </div>
+  </dialog>
+)}

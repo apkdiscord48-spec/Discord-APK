@@ -242,10 +242,10 @@ test('build output: pages, sitemap, robots, 404 and forbidden names', async ({ p
   expect((map.match(/<lastmod>2026-12-26/g) ?? []).length).toBe(14);
   expect((map.match(/<lastmod>2026-12-27/g) ?? []).length).toBe(6);
   expect((map.match(/<lastmod>2027-01-01/g) ?? []).length).toBe(2);
-  // Three labelled ads on the home pages, two on the other articles, none on the info pages and the 404 page.
+  // Four labelled ads on the home pages and one in their download panel, two on the other articles, none on the info pages and the 404 page.
   for (const f of files) {
     const s = sources.find((x) => f === `dist${x.url}index.html`);
-    expect(readFileSync(f, 'utf8').split('data-ad=').length - 1, f).toBe(s ? adCount(s) : 0);
+    expect(readFileSync(f, 'utf8').split('data-ad=').length - 1, f).toBe(s ? adCount(s) + (s.file[0] === '1' ? 1 : 0) : 0);
   }
   // Google Tag Manager is on every page once, the 404 page included.
   for (const f of files) expect(readFileSync(f, 'utf8').split('googletagmanager.com/gtm.js?id=GTM-T9T8DV6T').length, f).toBe(2);

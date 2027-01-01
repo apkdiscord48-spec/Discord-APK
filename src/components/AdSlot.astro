@@ -7,12 +7,14 @@ interface Props {
   lang: Lang;
   /** The second ad of a page. It is the native banner when that one is switched on in the config. */
   second?: boolean;
+  /** The small banner above the download button. */
+  small?: boolean;
 }
-const { lang, second } = Astro.props;
-const kind = second && ADS?.native ? 'native' : 'banner';
-const data = ADS && (kind === 'native' ? { 'data-native': ADS.native } : { 'data-wide': ADS.wide, 'data-box': ADS.box });
+const { lang, second, small } = Astro.props;
+const kind = small ? 'small' : second && ADS?.native ? 'native' : 'banner';
+const data = ADS && (kind === 'small' ? { 'data-small': ADS.small } : kind === 'native' ? { 'data-native': ADS.native } : { 'data-wide': ADS.wide, 'data-box': ADS.box });
 ---
-{ADS && (
+{ADS && (!small || ADS.small) && (
   <aside class={`ad ad-${kind} needs-js`} aria-label={UI[lang].ad} data-widget data-nosnippet data-ad={ADS.host} {...data}>
     <span class="ad-label">{UI[lang].ad}</span>
     <div class="ad-box"></div>

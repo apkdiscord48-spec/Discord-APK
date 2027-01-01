@@ -9,6 +9,7 @@ const tr = {
   pages: 'Sayfalar',
   download: 'İndir',
   downloadStarted: 'İndirme başladı',
+  downloadHint: 'Dosyayı tarayıcınızın indirilenler bölümünde bulursunuz. Dosya büyük, bu yüzden indirme biraz sürebilir.',
   /** Screen reader only: copy buttons beside the facts. */
   copy: 'Kopyala',
   copied: 'Kopyalandı!',
@@ -71,6 +72,7 @@ const en: Strings = {
   pages: 'Pages',
   download: 'Download',
   downloadStarted: 'Download started',
+  downloadHint: 'You will find the file in the downloads of your browser. It is a big file, so this can take a while.',
   copy: 'Copy',
   copied: 'Copied!',
   game: 'Game',
