@@ -183,6 +183,16 @@ const lazy = new IntersectionObserver((entries) => {
 }, { rootMargin: '300px' });
 $$('[data-soundboard], [data-quiz]').forEach((n) => lazy.observe(n));
 
+/* ---------- Ads: loaded only when the reader comes near them ---------- */
+const nearAd = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    nearAd.unobserve(target);
+    void import('./ads').then((m) => m.start(target as HTMLElement));
+  }
+}, { rootMargin: '300px 0px' });
+$$('[data-ad]').forEach((n) => nearAd.observe(n));
+
 /* ---------- After the page is ready: background, then the mascot on wide screens ---------- */
 let background: Promise<typeof import('./background')> | undefined;
 function startBackground() {
