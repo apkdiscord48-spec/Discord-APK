@@ -1,6 +1,6 @@
 ---
-title: "Discord APK İndir: Android Son Sürüm 359.24"
-meta: "Discord APK son sürüm 359.24'ü Android telefonunuza ücretsiz indirin. Kurulum adımları, eski sürümler, Windows, Mac, Linux ve iPhone seçenekleri."
+title: "Discord APK İndir: Android 359.24 ve PC Sürümü"
+meta: "Discord'u ücretsiz indirin: Android için APK 359.24, Windows 10 ve 11, Mac ve Linux için resmi kurulum dosyaları. Kurulum adımları ve eski sürümler."
 url: "/"
 alt: "/en/"
 ---
