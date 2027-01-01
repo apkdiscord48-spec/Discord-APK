@@ -88,10 +88,7 @@ for (const [width, height] of SIZES) {
         const bar = document.querySelector('.bottombar')!.getBoundingClientRect();
         const limit = bar.height ? bar.top : innerHeight;
         const head = document.querySelector('.header')!.getBoundingClientRect().bottom;
-        // On the smallest phones the ad moves the home button below the phone bar. The download button in that bar is always in sight.
-        const small = innerWidth <= 360 && !!document.querySelector('.ad-small');
-        const parts = [...document.querySelectorAll(`.hero h1, .hero-title img, .hero-intro, .hero dt, .hero dd, .hf-stat, .hf-list${small ? '' : ', .hero .btn'}`)];
-        if (small && document.querySelector('.bottombar .is-download')!.getBoundingClientRect().bottom > innerHeight) throw new Error('no download button in sight');
+        const parts = [...document.querySelectorAll('.hero h1, .hero-title img, .hero-intro, .hero dt, .hero dd, .hf-stat, .hf-list, .hero .btn')];
         const boxes = parts.map((n) => n.getBoundingClientRect());
         const size = (q: string) => Math.min(...[...document.querySelectorAll(q)].map((n) => parseFloat(getComputedStyle(n).fontSize)));
         const phone = document.querySelector('.phone')?.getBoundingClientRect();
@@ -276,12 +273,13 @@ for (const [width, height] of [[1440, 900], [768, 1024], [390, 844]] as const) {
 }
 
 test('nothing jumps while loading and scrolling', async ({ page }) => {
+  // Once for all pages: a second call would count every jump twice.
+  await page.addInitScript(() => {
+    (window as any).cls = 0;
+    new PerformanceObserver((l) => l.getEntries().forEach((e: any) => { if (!e.hadRecentInput) (window as any).cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
+  });
   for (const [w, h] of [[1440, 900], [390, 844]] as const) for (const s of sources.filter((x) => /^[1357]/.test(x.file))) {
     await page.setViewportSize({ width: w, height: h });
-    await page.addInitScript(() => {
-      (window as any).cls = 0;
-      new PerformanceObserver((l) => l.getEntries().forEach((e: any) => { if (!e.hadRecentInput) (window as any).cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
-    });
     await page.goto(s.url);
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
     expect.soft(await page.evaluate(() => (window as any).cls), `${s.url} ${w}`).toBeLessThan(0.05);

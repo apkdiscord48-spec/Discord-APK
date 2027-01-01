@@ -16,18 +16,19 @@ for (const { width, height, ad } of SIZES) {
     for (const s of sources.filter((x) => !isInfo(x))) {
       asked.length = 0;
       await page.goto(s.url);
-      // At the top only the small ad above the download button is asked for, and only on the home pages.
+      // At the top only the small ad below the download button is asked for, and only on the home pages.
       const home = s.file[0] === '1';
       if (home) await expect(page.locator('.ad-small iframe')).toHaveCount(1);
       await page.waitForTimeout(150);
       expect(asked.length, s.url).toBe(home ? 1 : 0);
       if (home) {
         const m = await page.evaluate(() => {
-          const [ad, button] = ['.ad-small .ad-box', '.hero .btn-dl'].map((q) => document.querySelector(q)!.getBoundingClientRect());
-          return { gap: button!.top - ad!.bottom, sameLink: document.querySelector('.hero .btn-dl')!.getAttribute('href') };
+          const [ad, button, facts, links] = ['.ad-small .ad-box', '.hero .btn-dl', '.hero .hf', '.hero-devices'].map((q) => document.querySelector(q)!.getBoundingClientRect());
+          return { above: button!.top - facts!.bottom, gap: ad!.top - Math.max(button!.bottom, links!.bottom), sameLink: document.querySelector('.hero .btn-dl')!.getAttribute('href') };
         });
-        // Above the button, never on it, and the button still starts the file itself.
-        expect(m.gap, s.url).toBeGreaterThanOrEqual(12);
+        // Nothing between the facts and the button, the ad clear of every link, and the button still starts the file itself.
+        expect(m.above, s.url).toBeLessThanOrEqual(20);
+        expect(m.gap, s.url).toBeGreaterThanOrEqual(20);
         expect(m.sameLink).toMatch(/\.xapk$/);
       }
       const before = await page.locator('.article').evaluate((n: HTMLElement) => n.offsetHeight);
@@ -89,9 +90,17 @@ for (const { width, height } of SIZES) {
   });
 }
 
-test('a blocked ad shows nothing', async ({ page }) => {
-  await page.goto('/');
-  const label = page.locator('[data-ad]').first().locator('.ad-label');
-  await label.scrollIntoViewIfNeeded();
-  await expect(label).toBeHidden();
-});
+for (const how of ['refused', 'answered with an empty script']) for (const { width, height } of [...SIZES, { width: 1276, height: 718 }, { width: 1920, height: 1080 }]) {
+  test(`a blocked ad leaves no gap at ${width}: ${how}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.route('https://bellnewyork.org/**', (r) => (how === 'refused' ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: '' })));
+    for (const s of homes) {
+      await page.goto(s.url);
+      // The slot at the download button is gone completely.
+      await expect(page.locator('.ad-small')).toHaveCount(0, { timeout: 8000 });
+      // The others close or turn invisible as the reader passes them.
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+      await expect.poll(() => page.locator('main .ad-label').evaluateAll((all) => all.filter((n) => getComputedStyle(n).visibility !== 'hidden').length), { timeout: 15_000 }).toBe(0);
+    }
+  });
+}
