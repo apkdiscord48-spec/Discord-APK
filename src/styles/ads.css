@@ -4,14 +4,14 @@
 .ad-box { overflow: hidden; }
 .ad-banner .ad-box { height: 250px; }
 .ad-banner iframe { display: block; margin: 0 auto; }
-/* Small banner above the download button. The label says it is an ad, and the gap keeps fingers off it. */
-.ad-small { flex: 0 0 100%; text-align: left; }
+/* Small banner below the download button and the device links. The label says it is an ad, and the gap keeps fingers off it. */
+.ad-small { flex: 0 0 100%; margin-top: 10px; text-align: left; }
 .ad-small .ad-label { margin-bottom: 3px; font-size: 12px; line-height: 14px; }
 .ad-small .ad-box { height: 50px; }
 .ad-small iframe { display: block; }
 @media (max-width: 699px) { .ad-small { text-align: center; } .ad-small iframe { margin: 0 auto; } }
 @media (max-width: 351px) { .ad-small { display: none; } }
-/* Label beside the banner, so the button stays on the first screen of laptops. */
+/* Label beside the banner. */
 @media (min-width: 700px) {
   .ad-small { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; }
   .ad-small .ad-label { margin: 0; }

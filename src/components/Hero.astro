@@ -19,9 +19,9 @@ const img = hero.image && imageInfo(hero.image.src);
   {!isInfo(pageKey) && <Facts facts={hero.facts} lang={lang} pageKey={pageKey} />}
   {hero.button && buttonUrl && (
     <div class="hero-action">
-      {pageKey === 'home' && <AdSlot lang={lang} small />}
       {pageKey === 'home' ? <DownloadButton label={hero.button} href={buttonUrl} lang={lang} /> : <ActionButton label={hero.button} href={buttonUrl} />}
       {devices && <HeroDevices lang={lang} {...devices} />}
+      {pageKey === 'home' && <AdSlot lang={lang} small />}
     </div>
   )}
   {hero.note && <p class="hero-note">{hero.note}</p>}

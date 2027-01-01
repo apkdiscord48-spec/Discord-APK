@@ -22,12 +22,16 @@ function fill(slot: HTMLElement) {
     script.src = `${host}/22/${key}`;
   }
   return new Promise<void>((done) => {
-    script.onload = () => done();
-    // Ad blocker or network fault: the slot goes away in the download panel and while it is still below the screen. Later it only turns invisible, so the text never jumps.
-    script.onerror = () => {
-      if (slot.closest('dialog') || slot.getBoundingClientRect().top > innerHeight) slot.remove(); else slot.style.visibility = 'hidden';
-      done();
+    // No ad: the slot goes away in the download panel and while it is still below the screen. Later it only turns invisible, so the text never jumps.
+    // The one at the download button also goes when hardly any text is in sight below it. That is counted like the browser counts a jump.
+    const empty = () => {
+      const { top, height } = slot.getBoundingClientRect();
+      const jump = Math.min(1, Math.max(0, 1 - top / innerHeight)) * (height / Math.max(innerWidth, innerHeight));
+      if (slot.closest('dialog') || top > innerHeight || (small && jump < 0.02)) slot.remove(); else slot.style.visibility = 'hidden';
     };
+    // Some blockers answer with an empty script, so look again after a moment.
+    script.onload = () => { done(); setTimeout(() => slot.querySelector('.ad-box > :not(script)') || empty(), 4000); };
+    script.onerror = () => { empty(); done(); };
     box.prepend(script);
   });
 }

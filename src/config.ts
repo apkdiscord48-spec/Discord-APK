@@ -25,7 +25,7 @@ export const ADS: { host: string; wide: string; box: string; small: string; nati
   wide: '4c6e99f36c6afa91011779d99d5a3da5',
   /** 300x250, on phones. */
   box: 'b41964e83ecdcf91cd6e5aa3fdc60d09',
-  /** 320x50, above the download button of the home pages. Empty = no ad there. */
+  /** 320x50, below the download button of the home pages. Empty = no ad there. */
   small: '65a7d89e40a37be08990c1d56fa68b70',
   /**
    * Native banner, off: in our check it showed gambling and dating ads. Empty = the second place shows a banner too.
