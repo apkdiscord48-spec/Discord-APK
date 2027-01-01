@@ -16,8 +16,8 @@ export const sources: Source[] = (['tr', 'en'] as const).flatMap((lang) =>
 export const HEADINGS: Record<string, number> = { 'tr-1': 19, 'en-1': 18, 'tr-2': 22, 'en-2': 22, 'tr-3': 13, 'en-3': 13, 'tr-4': 16, 'en-4': 16, 'tr-5': 13, 'en-5': 13, 'tr-6': 4, 'en-6': 4, 'tr-7': 4, 'en-7': 4, 'tr-8': 3, 'en-8': 3, 'tr-w': 28, 'en-w': 28, 'tr-m': 23, 'en-m': 23, 'tr-l': 22, 'en-l': 22 };
 /** About, privacy and disclaimer: text only. */
 export const isInfo = (s: Source) => /^[678]/.test(s.file);
-/** Ads on a page: none on the info pages, three on the home pages, two on the other articles. */
-export const adCount = (s: Source) => isInfo(s) ? 0 : s.file[0] === '1' ? 3 : 2;
+/** Ads on a page: none on the info pages, four on the home pages (the first above the download button), two on the other articles. */
+export const adCount = (s: Source) => isInfo(s) ? 0 : s.file[0] === '1' ? 4 : 2;
 /** Windows, Mac and Linux guides. */
 export const isGuide = (s: Source) => /^[wml]/.test(s.file);
 export const homes = sources.filter((s) => s.file[0] === '1');

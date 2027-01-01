@@ -140,6 +140,7 @@ for (const home of homes) {
       await box.locator('li a').first().click();
       await expect(page).toHaveURL(/#.*qr/);
       await page.locator('[data-open-switcher]').click();
+      await expect(box).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(page.locator('[data-open-switcher]')).toBeFocused();
     });
@@ -288,6 +289,8 @@ for (const home of homes) {
         await link.click();
         expect((await wait).suggestedFilename()).toBe('discord-359.24.xapk');
         await expect(label).toHaveText(t.downloadStarted);
+        // The panel with the ad has its own test.
+        await page.locator('#download-panel [data-close]').click();
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
         if (phone) expect((await page.locator('.bottombar').boundingBox())!.height).toBeLessThanOrEqual(60);
         await expect(label).toHaveText(idle, { timeout: 6000 });

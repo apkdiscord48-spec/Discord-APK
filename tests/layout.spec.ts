@@ -88,7 +88,10 @@ for (const [width, height] of SIZES) {
         const bar = document.querySelector('.bottombar')!.getBoundingClientRect();
         const limit = bar.height ? bar.top : innerHeight;
         const head = document.querySelector('.header')!.getBoundingClientRect().bottom;
-        const parts = [...document.querySelectorAll('.hero h1, .hero-title img, .hero-intro, .hero dt, .hero dd, .hf-stat, .hf-list, .hero .btn')];
+        // On the smallest phones the ad moves the home button below the phone bar. The download button in that bar is always in sight.
+        const small = innerWidth <= 360 && !!document.querySelector('.ad-small');
+        const parts = [...document.querySelectorAll(`.hero h1, .hero-title img, .hero-intro, .hero dt, .hero dd, .hf-stat, .hf-list${small ? '' : ', .hero .btn'}`)];
+        if (small && document.querySelector('.bottombar .is-download')!.getBoundingClientRect().bottom > innerHeight) throw new Error('no download button in sight');
         const boxes = parts.map((n) => n.getBoundingClientRect());
         const size = (q: string) => Math.min(...[...document.querySelectorAll(q)].map((n) => parseFloat(getComputedStyle(n).fontSize)));
         const phone = document.querySelector('.phone')?.getBoundingClientRect();
