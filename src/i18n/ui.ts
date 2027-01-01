@@ -3,6 +3,7 @@ import type { Lang } from '../lib/pages';
 /** Every interface text, in both languages. Article text lives in src/content. */
 const tr = {
   skip: 'İçeriğe geç',
+  ad: 'Reklam',
   mainMenu: 'Ana menü',
   contents: 'İçindekiler',
   pages: 'Sayfalar',
@@ -64,6 +65,7 @@ export type Strings = typeof tr;
 
 const en: Strings = {
   skip: 'Skip to content',
+  ad: 'Advertisement',
   mainMenu: 'Main menu',
   contents: 'Contents',
   pages: 'Pages',
