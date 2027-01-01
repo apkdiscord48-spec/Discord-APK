@@ -27,8 +27,8 @@ const { hero, sections } = article;
 const sectionWith = (image: string) => sections.find((s) => s.groups.some((g) => g.blocks.some((b: Block) => b.type === 'img' && b.src.includes(image))))!.id;
 const devices = info.key === 'home' ? { computer: sectionWith('discord-pc-indir'), iphone: sectionWith('discord-iphone') } : undefined;
 const download = info.key === 'home' && hero.button ? { label: hero.button, href: info.button! } : undefined;
-/** Two ads per article, never on the info pages: after the second section and before the last two. */
-const hasAd = (i: number) => !isInfo(info.key) && (i === 1 || i === sections.length - 3);
+/** Two ads per article, never on the info pages: after the second section and before the last two. The home page has one more, after its first section. */
+const hasAd = (i: number) => !isInfo(info.key) && (i === 1 || i === sections.length - 3 || (i === 0 && info.key === 'home'));
 ---
 <Base lang={lang} title={page.title} description={page.meta} pageKey={info.key} url={page.url} alt={page.alt} sections={sections} schema={jsonLd(page)}>
   <Hero hero={hero} buttonUrl={info.button} lang={lang} pageKey={info.key} devices={devices} />
