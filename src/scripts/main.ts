@@ -191,7 +191,13 @@ const nearAd = new IntersectionObserver((entries) => {
     void import('./ads').then((m) => m.start(target as HTMLElement));
   }
 }, { rootMargin: '300px 0px' });
-$$('[data-ad]').forEach((n) => nearAd.observe(n));
+$$('[data-ad]:not([data-small])').forEach((n) => nearAd.observe(n));
+/** The one on the first screen waits until the page itself is ready, so it does not slow it down. */
+const firstAd = () => $$('[data-small]').forEach((n) => nearAd.observe(n));
+if (document.readyState === 'complete') firstAd(); else addEventListener('load', firstAd, { once: true });
+/** The link starts the file. The panel comes a moment later, so a double tap never lands on the ad. Too narrow screens have no room for it. */
+const panel = document.getElementById('download-panel') as HTMLDialogElement | null;
+if (panel) $$('a[data-started]').forEach((a) => a.addEventListener('click', () => setTimeout(() => innerWidth > 351 && openDialog(panel, a), 700)));
 
 /* ---------- After the page is ready: background, then the mascot on wide screens ---------- */
 let background: Promise<typeof import('./background')> | undefined;
