@@ -7,6 +7,7 @@ import GameCard from '../components/GameCard.astro';
 import Quiz from '../components/Quiz.astro';
 import { isInfo } from '../lib/pages';
 import { CONTACT_EMAIL } from '../config';
+import AdSlot from '../components/AdSlot.astro';
 import Contact from '../components/Contact.astro';
 import { loadPages, type SitePage } from '../lib/data';
 import { jsonLd } from '../lib/seo';
@@ -26,6 +27,8 @@ const { hero, sections } = article;
 const sectionWith = (image: string) => sections.find((s) => s.groups.some((g) => g.blocks.some((b: Block) => b.type === 'img' && b.src.includes(image))))!.id;
 const devices = info.key === 'home' ? { computer: sectionWith('discord-pc-indir'), iphone: sectionWith('discord-iphone') } : undefined;
 const download = info.key === 'home' && hero.button ? { label: hero.button, href: info.button! } : undefined;
+/** Two ads per article, never on the info pages: after the second section and before the last two. */
+const hasAd = (i: number) => !isInfo(info.key) && (i === 1 || i === sections.length - 3);
 ---
 <Base lang={lang} title={page.title} description={page.meta} pageKey={info.key} url={page.url} alt={page.alt} sections={sections} schema={jsonLd(page)}>
   <Hero hero={hero} buttonUrl={info.button} lang={lang} pageKey={info.key} devices={devices} />
@@ -35,6 +38,7 @@ const download = info.key === 'home' && hero.button ? { label: hero.button, href
         {s.isFaq && info.key === 'home' && <GameCard lang={lang} />}
         {s.isFaq && info.key === 'about' && <Quiz lang={lang} />}
         <ArticleSection section={s} index={i} lang={lang} pageKey={info.key} download={download} />
+        {hasAd(i) && <AdSlot lang={lang} second={i > 1} />}
       </>
     ))}
   </article>

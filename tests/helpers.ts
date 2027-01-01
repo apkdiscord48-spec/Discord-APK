@@ -41,11 +41,11 @@ export function mdText(body: string) {
 /** Collects console messages, page errors, failed and foreign requests. */
 export function watch(page: Page) {
   const problems: string[] = [];
-  // The tests never reach Google (see playwright.config.ts), so only its failed request is expected.
-  const google = 'https://www.googletagmanager.com/gtm.js?id=GTM-T9T8DV6T';
-  page.on('console', (m) => m.location().url !== google && problems.push(`console ${m.type()}: ${m.text()}`));
+  // The tests never reach Google or the ad network (see playwright.config.ts), so only these failed requests are expected.
+  const expected = (url: string) => url === 'https://www.googletagmanager.com/gtm.js?id=GTM-T9T8DV6T' || url.startsWith('https://bellnewyork.org/22/');
+  page.on('console', (m) => !expected(m.location().url) && problems.push(`console ${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`error: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
-  page.on('request', (r) => { if (r.url() !== google && !/^(http:\/\/localhost:4321|data:|blob:)/.test(r.url())) problems.push(`foreign request ${r.url()}`); });
+  page.on('request', (r) => { if (!expected(r.url()) && !/^(http:\/\/localhost:4321|data:|blob:)/.test(r.url())) problems.push(`foreign request ${r.url()}`); });
   return problems;
 }

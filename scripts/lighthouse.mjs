@@ -1,10 +1,10 @@
-/** Lighthouse on mobile for both home pages. Test visits are kept out of Google Analytics. Usage: node scripts/lighthouse.mjs [path ...] */
+/** Lighthouse on mobile for both home pages. Test visits are kept out of Google Analytics and Adsterra. Usage: node scripts/lighthouse.mjs [path ...] */
 import lighthouse from 'lighthouse';
 import { launch } from 'chrome-launcher';
 const paths = process.argv.length > 2 ? process.argv.slice(2) : ['/', '/en/'];
 const chrome = await launch({ chromeFlags: ['--headless=new'] });
 for (const path of paths) {
-  const { lhr } = await lighthouse(`http://localhost:4321${path}`, { port: chrome.port, blockedUrlPatterns: ['*google-analytics.com/*'], onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] });
+  const { lhr } = await lighthouse(`http://localhost:4321${path}`, { port: chrome.port, blockedUrlPatterns: ['*google-analytics.com/*', '*bellnewyork.org/*'], onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] });
   const score = Object.values(lhr.categories).map((c) => `${c.title} ${Math.round(c.score * 100)}`).join(', ');
   const value = (id) => lhr.audits[id].displayValue;
   console.log(`${path}: ${score} | LCP ${value('largest-contentful-paint')}, CLS ${value('cumulative-layout-shift')}, TBT ${value('total-blocking-time')}, FCP ${value('first-contentful-paint')}`);
