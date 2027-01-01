@@ -45,7 +45,7 @@ export const platformOf = (key: PageKey) => PLATFORM_PAGES.find((p) => p.key ===
 /** Footer links after the five pages. They are not part of any other navigation. */
 export const INFO_PAGES: PageInfo<InfoKey>[] = [
   { key: 'about-us', tr: '/hakkimizda/', en: '/en/about/', label: { tr: 'Hakkımızda', en: 'About' } },
-  { key: 'privacy', tr: '/gizlilik/', en: '/en/privacy/', label: { tr: 'Gizlilik', en: 'Privacy' }, updated: '2026-12-27' },
+  { key: 'privacy', tr: '/gizlilik/', en: '/en/privacy/', label: { tr: 'Gizlilik', en: 'Privacy' }, updated: '2027-01-01' },
   { key: 'disclaimer', tr: '/yasal-uyari/', en: '/en/disclaimer/', label: { tr: 'Yasal Uyarı', en: 'Disclaimer' } },
 ];
 export const ALL_PAGES: PageInfo[] = [...PAGES, ...PLATFORM_PAGES, ...INFO_PAGES];
