@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { isInfo, sources } from './helpers';
+import { adCount, isInfo, sources } from './helpers';
 
 /** Stands in for the ad network: a frame of the ordered size, like the real code makes. */
 const fakeAd = `(() => { const o = window.atOptions, f = document.createElement('iframe'); f.width = o.width; f.height = o.height; f.style.border = 0; f.dataset.key = o.key; document.currentScript.after(f); })()`;
@@ -18,7 +18,7 @@ for (const { width, height, ad } of SIZES) {
       await page.waitForTimeout(150);
       expect(asked, s.url).toEqual([]);
       const before = await page.locator('.article').evaluate((n: HTMLElement) => n.offsetHeight);
-      for (const n of [0, 1]) {
+      for (let n = 0; n < adCount(s); n++) {
         const slot = page.locator('[data-ad]').nth(n);
         await slot.scrollIntoViewIfNeeded();
         await expect(slot.locator('iframe')).toHaveCount(1);
